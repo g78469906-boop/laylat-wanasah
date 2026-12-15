@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b2a">
+<title>ليلة وناسة ❄️</title>
+<style>
+:root{
+  --bg:#102321;
+  --panel:#1b3430;
+  --panel2:#132825;
+  --gold:#e8bd78;
+  --cream:#fff3dc;
+  --muted:#c6d1c5;
+  --red:#c96d59;
+  --green:#5fb48c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#29483d,var(--bg) 65%);
+  color:var(--cream);
+  font-family:Tahoma,Arial,sans-serif;
+  min-height:100vh;
+}
+main{max-width:780px;margin:auto;padding:20px 14px 44px}
+header{text-align:center;padding:18px 8px 14px}
+header .icon{font-size:44px}
+h1{font-size:clamp(30px,8vw,48px);margin:8px 0 4px;color:var(--gold)}
+header p{color:var(--muted);margin:4px 0;font-size:15px}
+.card{
+  background:rgba(27,52,48,.96);
+  border:1px solid #547064;
+  border-radius:22px;
+  padding:18px;
+  margin:14px 0;
+  box-shadow:0 12px 30px #0003;
+}
+h2{color:var(--gold);margin:0 0 12px;font-size:21px}
+h3{margin:8px 0;font-size:24px}
+label{display:block;margin:10px 0 6px;color:var(--muted);font-size:14px}
+input,select,textarea{
+  width:100%;
+  padding:13px 14px;
+  border-radius:12px;
+  border:1px solid #668176;
+  background:#102321;
+  color:#fff;
+  font-size:15px;
+  font-family:inherit;
+}
+textarea{min-height:68px;resize:vertical}
+button{
+  border:0;
+  border-radius:13px;
+  padding:13px 16px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  background:var(--gold);
+  color:#1e2f28;
+  transition:transform .12s ease,opacity .15s ease;
+}
+button:active{transform:scale(.98)}
+button.secondary{background:#34534a;color:#fff;border:1px solid #668176}
+button.danger{background:#7d463c;color:#fff}
+button.ghost{background:transparent;color:var(--gold);border:1px solid #668176}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1;min-width:120px}
+.hidden{display:none!important}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+.team{
+  background:#102925;
+  border:1px solid #49685c;
+  border-radius:14px;
+  padding:12px;
+  text-align:center;
+}
+.team strong{display:block;margin-bottom:6px;font-size:15px}
+.score{font-size:24px;color:var(--gold);font-weight:bold}
+.pill{
+  display:inline-block;
+  background:#34534a;
+  color:var(--gold);
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+.challenge{text-align:center;padding:18px 10px}
+.challenge .emoji{font-size:48px}
+.challenge .kind{color:var(--gold);font-weight:bold;margin:10px 0 4px;font-size:15px}
+.challenge p{font-size:19px;line-height:1.8;margin:8px 0 14px}
+.timer{font-size:36px;color:var(--gold);font-weight:bold;margin:8px 0}
+.small{color:var(--muted);font-size:13px;line-height:1.7}
+.winner{text-align:center;font-size:28px;color:var(--gold);padding:14px 8px}
+hr{border:0;border-top:1px solid #49685c;margin:16px 0}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-btn{
+  background:#132825;
+  color:var(--cream);
+  border:1px solid #5d796d;
+  border-radius:16px;
+  padding:14px 12px;
+  text-align:center;
+}
+.mode-btn.active{
+  background:var(--gold);
+  color:#1e2f28;
+  border-color:var(--gold);
+}
+.answer-box{
+  background:#112623;
+  border:1px dashed #e8bd78;
+  border-radius:14px;
+  padding:12px 14px;
+  margin-top:10px;
+  color:var(--cream);
+  font-size:15px;
+}
+.reactions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.reactions button{flex:0 1 auto;padding:10px 13px;font-size:18px;background:#132825;color:#fff;border:1px solid #597569}
+.feed{
+  max-height:200px;
+  overflow-y:auto;
+  background:#102522;
+  border:1px solid #466458;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-top:10px;
+}
+.feed-item{
+  padding:8px 10px;
+  border-bottom:1px solid #26423c;
+  font-size:14px;
+  line-height:1.5;
+}
+.feed-item:last-child{border-bottom:0}
+.buzz-banner{
+  background:#3c2c16;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:14px;
+  padding:10px 14px;
+  text-align:center;
+  font-weight:bold;
+  margin-top:10px;
+}
+.share-box{
+  background:#112623;
+  border:1px solid #4e6c60;
+  border-radius:14px;
+  padding:12px;
+  margin-top:10px;
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="icon">❄️🔥☕</div>
+  <h1>ليلة وناسة</h1>
+  <p>جلسة شتوية • أنتِ تتحكمين بكل شيء وهم يدخلون بالرابط ويلعبون</p>
+</header>
+
+<!-- شاشة البداية -->
+<section id="setup" class="card">
+  <h2>👑 إعداد الجلسة</h2>
+  <p class="small">أنتِ المقدّمة وتتحكمين في المؤقت والتحدي التالي والنقاط؛ أرسلي الرابط لهم في القروب ليدخلوا من جوالاتهم.</p>
+
+  <label>اختر دورك</label>
+  <div class="mode-switch">
+    <button type="button" id="roleHostBtn" class="mode-btn active" onclick="setRole('host')">👑 مقدّمة الجلسة (تحكم كامل)</button>
+    <button type="button" id="rolePlayerBtn" class="mode-btn" onclick="setRole('player')">🙋‍♂️ لاعب من جوالي</button>
+  </div>
+
+  <div id="hostSetup">
+    <label>اسم المقدّمة (اختياري)</label>
+    <input id="hostName" type="text" maxlength="25" placeholder="مثال: غزلان">
+
+    <label>عدد الفرق</label>
+    <select id="teamCount">
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5" selected>5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+    </select>
+    <div id="teamInputs"></div>
+  </div>
+
+  <div id="playerSetup" class="hidden">
+    <label>اسمك</label>
+    <input id="playerName" type="text" maxlength="25" placeholder="اكتب اسمك">
+
+    <label>اختر فريقك</label>
+    <select id="playerTeamSelect"></select>
+  </div>
+
+  <div class="share-box">
+    <div class="small"><strong>مشاركة الرابط مع القروب:</strong> انسخ الرابط وأرسله لهم ليدخلوا مباشرة من جوالاتهم.</div>
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="secondary" onclick="copyCurrentLink()">📋 نسخ الرابط</button>
+      <button type="button" class="ghost" onclick="copyInviteMessage()">💬 نسخ رسالة الدعوة للقروب</button>
+    </div>
+    <p class="small" id="copyStatus" aria-live="polite" style="margin-top:6px"></p>
+  </div>
+
+  <div class="actions">
+    <button type="button" onclick="enterSession()">ابدأ الجلسة 🚀</button>
+  </div>
+</section>
+
+<!-- شاشة اللعب -->
+<section id="game" class="hidden">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+      <div>
+        <span class="pill" id="roundLabel">اللعبة 1</span>
+        <span class="pill" id="typeLabel">تحدي</span>
+      </div>
+      <div>
+        <span class="pill" id="myBadge">👑 مقدّمة</span>
+        <button type="button" class="ghost" style="padding:6px 10px;font-size:12px" onclick="toggleSound()" id="soundBtn">🔊 الصوت شغال</button>
+        <button type="button" class="ghost" style="padding:6px 10px;font-size:12px" onclick="backToSetup()">الإعدادات</button>
+      </div>
+    </div>
+
+    <div class="challenge">
+      <div class="emoji" id="emoji">😂</div>
+      <div class="kind" id="kind">تحدي الضحك</div>
+      <h3 id="title">المذيع المنكوب</h3>
+      <p id="prompt"></p>
+      <div class="timer" id="timer">00:30</div>
+
+      <!-- تحكم المؤقت والحل للمقدّم فقط -->
+      <div id="hostOnlyChallengeTools">
+        <div class="actions" style="justify-content:center">
+          <button type="button" onclick="startTimer()">▶ ابدأ التايمر</button>
+          <button type="button" class="secondary" onclick="stopTimer()">إيقاف</button>
+          <button type="button" class="ghost" onclick="resetTimer()">إعادة التايمر</button>
+        </div>
+
+        <div class="actions" style="justify-content:center;margin-top:10px">
+          <button type="button" class="ghost" onclick="toggleAnswer()">💡 إظهار/إخفاء الحل (لك فقط)</button>
+        </div>
+        <div id="answerBox" class="answer-box hidden"></div>
+      </div>
+    </div>
+
+    <!-- تحكم المقدّم الكامل: اختيار اللعبة التالية، النقاط، إنهاء الجولة -->
+    <div id="hostControls">
+      <hr>
+      <h2>👑 لوحة تحكم المقدّمة</h2>
+
+      <label>اختر لعبة محددة أو انتقل للتحدي التالي</label>
+      <select id="jumpChallengeSelect" onchange="jumpToChallenge()"></select>
+
+      <label>نوع التحديات</label>
+      <select id="categoryFilter" onchange="applyFilter()">
+        <option value="all">كل الألعاب والتحديات</option>
+        <option value="fun">😂 ضحك وتمثيل وأصوات</option>
+        <option value="mystery">🕵️‍♂️ ألغاز وتحقيق</option>
+        <option value="fast">⚡ سرعة وذاكرة وتحدي جماعي</option>
+      </select>
+
+      <label>الفريق المستحق للنقاط أو الخصم</label>
+      <select id="awardTeam"></select>
+      <div class="actions">
+        <button type="button" onclick="givePoints(1)">+١ نقطة</button>
+        <button type="button" onclick="givePoints(2)">+٢ نقطتين</button>
+        <button type="button" onclick="givePoints(3)">+٣ نقاط</button>
+        <button type="button" class="danger" onclick="givePoints(-1)">-١ خصم</button>
+      </div>
+      <p class="small" id="scoredMsg" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" onclick="nextChallenge()">اللعبة / التحدي التالي ←</button>
+        <button type="button" class="danger" onclick="finishGame()">إنهاء وإعلان الفائز 🏆</button>
+      </div>
+    </div>
+
+    <!-- تفاعل اللاعبين من جوالاتهم فقط -->
+    <div id="playerControls" class="hidden">
+      <hr>
+      <h2>⚡ تفاعلك من جوالك</h2>
+      <div class="actions">
+        <button type="button" onclick="ringBell()">🔔 اضغط الجرس (أعرف الجواب!)</button>
+      </div>
+      <label>أرسل إجابتك أو تعليقك للجلسة</label>
+      <textarea id="playerReply" maxlength="180" placeholder="اكتب إجابتك أو تعليقك هنا..."></textarea>
+      <div class="actions">
+        <button type="button" class="secondary" onclick="sendReply()">إرسال الرد ✉️</button>
+      </div>
+      <div class="reactions">
+        <button type="button" onclick="sendReaction('🔥')">🔥 نار</button>
+        <button type="button" onclick="sendReaction('😂')">😂 ضحك</button>
+        <button type="button" onclick="sendReaction('👏')">👏 كفو</button>
+        <button type="button" onclick="sendReaction('🕵️‍♂️')">🕵️‍♂️ محقق</button>
+      </div>
+    </div>
+
+    <div id="buzzBanner" class="buzz-banner hidden"></div>
+    <div class="feed" id="activityFeed">
+      <div class="feed-item small">بدأت الجلسة!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 لوحة النقاط</h2>
+    <div class="teams" id="scoreboard"></div>
+  </div>
+</section>
+
+<!-- شاشة النتائج -->
+<section id="results" class="card hidden">
+  <div class="winner">🏆 الفائزون 🏆</div>
+  <h2 id="winnerName" style="text-align:center"></h2>
+  <div id="finalScores" class="teams"></div>
+  <div class="actions">
+    <button type="button" onclick="restartSameTeams()">لعبة جديدة بنفس الفرق 🔄</button>
+    <button type="button" class="secondary" onclick="location.reload()">إعداد من البداية</button>
+  </div>
+</section>
+
+<footer>ليلة وناسة ❄️ • جلسة الخميس الشتوية</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "laylat_wanasah_host_v2";
+const DEFAULT_TEAMS = ["الصقور","النمور","الذيبان","الأساطير","المجانين","النجوم","العاصفة","الفرسان"];
+
+// [emoji, kind, title, prompt, seconds, category, answer]
+const challenges = [
+  ["😂","تحدي الضحك","المذيع المنكوب","أعلنوا عن اختفاء آخر حبة سمبوسة أو حلى كأنها خبر عاجل على الهواء في نشرة الساعة تسع.",30,"fun","أفضل أداء هو اللي يجمع بين الجدية المبالغ فيها والمبالغة في الدراما!"],
+  ["🧠","لغز سريع","شيء له أسنان","شيء له أسنان لكنه لا يعض ولا يأكل، ما هو؟",20,"mystery","المشط (أو المنشار)."],
+  ["🎭","تمثيل","الجدة تبحث عن النظارة","مثّلوا شخصًا يبحث عن نظارته أو جواله وهو فوق رأسه أو في يده، والبقية يخمنون.",30,"fun","ممنوع الكلام المباشر؛ استخدموا الإشارات والبحث العشوائي."],
+  ["🤐","لا تقولها","وصف الشتاء حول النار","صفوا أجواء الشتاء وجلسة النار بدون استخدام الكلمات: (برد، مطر، جاكيت، نار).",30,"fast","أعطوهم نقطة إضافية إذا وصفوها بإبداع مثل (لسعة الهواء مع كوب دافئ)."],
+  ["🕵️‍♂️","قضية المحقق","اختفاء صينية الحلى","اختفت صينية الحلى قبل التقديم! المشتبهون: ناصر قال إنه كان في الحوش، وسارة قالت إنها لم تدخل المطبخ، وفهد قال إنه لا يحب الحلى. الدليل: وُجدت ملعقة عليها شوكولاتة قرب باب الحوش. من المشتبه الأبرز ولماذا؟",60,"mystery","ناصر أو من خرج إلى الحوش؛ لأن الملعقة عليها شوكولاتة وُجدت قرب باب الحوش."],
+  ["🤣","ممنوع الضحك","وجه جامد","لاعب من الفريق يحاول يضحك زملاءه بتعابير الوجه فقط لمدة ٣٠ ثانية، وممنوع اللمس أو الكلام.",30,"fun","كل من يضحك من الفريق المنافس أو يتفاعل بابتسامة واضحة يُحسب!"],
+  ["⚡","سرعة بديهة","خمسة أشياء","اذكروا خمسة أشياء موجودة في المطبخ أو في الكشتة خلال ١٠ ثوانٍ.",10,"fast","أي ٥ أشياء صحيحة وواضحة ضمن الوقت تُحسب."],
+  ["🎤","تقليد أصوات","مين هذا؟","قلّدوا صوت قط، أو دجاجة، أو طفل يطلب حلى، وخلو البقية يخمنون الصوت.",30,"fun","سرعة التخمين مع وضوح التقليد تحسم النقطة."],
+  ["🧩","لغز سريع","كلما أخذت منه كبر","ما الشيء الذي كلما أخذت منه كبر وزاد حجمه؟",20,"mystery","الحفرة."],
+  ["🔥","أجواء الشتاء","نشرة الطقس الشتوية","قدّموا نشرة جوية درامية عن هبوب هواء شتوي بارد وتجهيز الدفايات والقهوة والشاي.",30,"fun","التركيز على نبرة الصوت والجدية وسط الضحك."],
+  ["🧠","ذاكرة جماعية","سلسلة الكلمات","ابدؤوا بكلمة شتوية (مثل: كرك)، وكل لاعب يعيد الكلمات السابقة ويضيف كلمة جديدة. كم كلمة تقدرون؟",60,"fast","تُحسب أطول سلسلة صحيحة بدون خطأ أو نسيان."],
+  ["🎯","تحدي الفريق","ترتيب صامت","اصطفوا أو رتبوا أنفسكم حسب أشهر الميلاد من يناير إلى ديسمبر دون كلام نهائيًا.",45,"fast","ممنوع الكلام أو الهمس أثناء الترتيب."],
+  ["😂","تحدي الضحك","إعلان فاخر جدًا","سوّوا إعلانًا دعائيًا فخمًا لشيء عادي جدًا مثل شبشب، أو ملعقة، أو مناديل.",30,"fun","إقناع الجمهور كأن المنتج أغلى شيء في السوق."],
+  ["🕵️‍♂️","قضية المحقق","من بدّل الأكواب؟","ثلاثة أشخاص شربوا من أكواب متشابهة. ريم تقول إنها أخذت كوبها من الطاولة، ومازن يقول إنه لم يقترب من الطاولة، ولينا تقول إنها رتبت الأكواب. شاهد رأى مازن يحمل كوبًا قبل الجلسة. أين التناقض؟",60,"mystery","كلام مازن فيه تناقض؛ لأنه قال إنه لم يقترب من الطاولة/الأكواب بينما شوهد يحمل كوبًا قبل الجلسة."],
+  ["🤐","لا تقولها","ممنوع نعم ولا","اسألوا لاعبًا أسئلة سريعة لمدة ٢٠ ثانية، وعليه ألا يقول (نعم) أو (لا) أو (إيه) أو (أه).",20,"fast","إذا قال أي كلمة منها ينتهي دوره فورًا."],
+  ["🎭","تمثيل","اتصال مهم جدًا","مثّلوا مكالمة رسمية جدًا مع شخص يحاول يشرح أن الشاي أو القهوة خلصت فجأة!",30,"fun","الرسمية الزائدة مع موقف بسيط هي سر الضحك."],
+  ["🧩","لغز سريع","يمشي بلا رجلين","ما الذي يمشي بلا رجلين ويبكي بلا عينين؟",20,"mystery","السحاب."],
+  ["🏁","تحدي الختام","مشهد الجلسة","كوّنوا مشهدًا قصيرًا بعنوان: (آخر حبة تمر أو حلى في الصينية). لازم يشارك ٣ أشخاص على الأقل.",60,"fast","يُقيّم المقدّم المشهد على التفاعل والضحك والالتزام بالوقت."]
+];
+
+let state = {
+  role: "host",
+  hostName: "",
+  playerName: "",
+  teams: DEFAULT_TEAMS.slice(0, 5).map(name => ({ name, score: 0 })),
+  round: 0,
+  deck: [...challenges],
+  activeCategory: "all",
+  feed: ["بدأت الجلسة!"],
+  lastBuzz: ""
+};
+
+let timerInterval = null;
+let secondsLeft = 30;
+let soundEnabled = true;
+let audioCtx = null;
+
+function playTone(freq, duration = 0.16, type = "sine") {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      teams: state.teams,
+      round: state.round,
+      activeCategory: state.activeCategory,
+      feed: state.feed.slice(-25),
+      lastBuzz: state.lastBuzz,
+      hostName: state.hostName,
+      playerName: state.playerName
+    }));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (Array.isArray(saved.teams) && saved.teams.length >= 2) state.teams = saved.teams;
+    if (typeof saved.round === "number") state.round = saved.round;
+    if (saved.activeCategory) state.activeCategory = saved.activeCategory;
+    if (Array.isArray(saved.feed) && saved.feed.length) state.feed = saved.feed;
+    if (typeof saved.lastBuzz === "string") state.lastBuzz = saved.lastBuzz;
+    if (typeof saved.hostName === "string") state.hostName = saved.hostName;
+    if (typeof saved.playerName === "string") state.playerName = saved.playerName;
+  } catch (e) {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function setRole(role) {
+  state.role = role;
+  $("roleHostBtn").classList.toggle("active", role === "host");
+  $("rolePlayerBtn").classList.toggle("active", role === "player");
+  $("hostSetup").classList.toggle("hidden", role !== "host");
+  $("playerSetup").classList.toggle("hidden", role !== "player");
+  refreshPlayerTeamSelect();
+}
+
+function refreshPlayerTeamSelect() {
+  $("playerTeamSelect").innerHTML = state.teams
+    .map((t, i) => `<option value="${i}">فريق ${escapeHtml(t.name)}</option>`)
+    .join("");
+}
+
+function renderTeamInputs() {
+  const n = +$("teamCount").value;
+  const currentNames = [...document.querySelectorAll(".teamName")].map(el => el.value);
+  $("teamInputs").innerHTML = "";
+  for (let i = 0; i < n; i++) {
+    const lbl = document.createElement("label");
+    lbl.textContent = "اسم الفريق " + (i + 1);
+    const inp = document.createElement("input");
+    inp.className = "teamName";
+    inp.maxLength = 22;
+    inp.value = currentNames[i] || (state.teams[i] && state.teams[i].name) || DEFAULT_TEAMS[i] || ("فريق " + (i + 1));
+    $("teamInputs").append(lbl, inp);
+  }
+}
+
+function copyCurrentLink() {
+  const url = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      $("copyStatus").textContent = "✅ تم نسخ الرابط؛ أرسله في القروب الآن.";
+    }).catch(() => {
+      $("copyStatus").textContent = "الرابط: " + url;
+    });
+  } else {
+    $("copyStatus").textContent = "الرابط: " + url;
+  }
+}
+
+function copyInviteMessage() {
+  const msg = `❄️🔥 حياكم في لعبة (ليلة وناسة) على جوالاتكم!
+ادخلوا من هنا واختاروا اسمكم وفريقكم:
+${window.location.href}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => {
+      $("copyStatus").textContent = "✅ تم نسخ رسالة الدعوة؛ الصقها في القروب.";
+    }).catch(() => {
+      $("copyStatus").textContent = msg;
+    });
+  } else {
+    $("copyStatus").textContent = msg;
+  }
+}
+
+function populateJumpSelect() {
+  $("jumpChallengeSelect").innerHTML = state.deck
+    .map((c, idx) => `<option value="${idx}">${idx + 1}. ${escapeHtml(c[2])} (${escapeHtml(c[1])})</option>`)
+    .join("");
+  $("jumpChallengeSelect").value = String(state.round % state.deck.length);
+}
+
+function jumpToChallenge() {
+  state.round = +$("jumpChallengeSelect").value || 0;
+  state.lastBuzz = "";
+  $("buzzBanner").classList.add("hidden");
+  showChallenge();
+  saveState();
+}
+
+function enterSession() {
+  if (state.role === "host") {
+    const names = [...document.querySelectorAll(".teamName")].map((el, idx) => el.value.trim() || ("فريق " + (idx + 1)));
+    if (new Set(names).size !== names.length) {
+      alert("خلّوا أسماء الفرق مختلفة عشان ما تتلخبط النقاط.");
+      return;
+    }
+    const prevScores = new Map(state.teams.map(t => [t.name, t.score]));
+    state.teams = names.map(name => ({ name, score: prevScores.get(name) || 0 }));
+    state.hostName = $("hostName").value.trim() || "مقدّمة الجلسة";
+    addFeed(`👑 بدأت ${state.hostName} الجلسة بـ ${state.teams.length} فرق.`);
+  } else {
+    state.playerName = $("playerName").value.trim() || "لاعب";
+    const teamIdx = +$("playerTeamSelect").value || 0;
+    const teamName = state.teams[teamIdx] ? state.teams[teamIdx].name : state.teams[0].name;
+    addFeed(`🙋‍♂️ دخل ${state.playerName} ضمن فريق (${teamName}).`);
+  }
+
+  saveState();
+  $("setup").classList.add("hidden");
+  $("results").classList.add("hidden");
+  $("game").classList.remove("hidden");
+
+  const isHost = state.role === "host";
+  $("hostOnlyChallengeTools").classList.toggle("hidden", !isHost);
+  $("hostControls").classList.toggle("hidden", !isHost);
+  $("playerControls").classList.toggle("hidden", isHost);
+  $("myBadge").textContent = isHost ? `👑 مقدّمة: ${state.hostName}` : `🙋‍♂️ ${state.playerName}`;
+
+  $("awardTeam").innerHTML = state.teams
+    .map((t, i) => `<option value="${i}">${escapeHtml(t.name)}</option>`)
+    .join("");
+  $("categoryFilter").value = state.activeCategory;
+  buildDeck(false);
+  populateJumpSelect();
+  showChallenge();
+  renderScores();
+  renderFeed();
+  playTone(620, 0.14);
+}
+
+function backToSetup() {
+  stopTimer();
+  $("game").classList.add("hidden");
+  $("results").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  refreshPlayerTeamSelect();
+}
+
+function buildDeck(shuffle = true) {
+  const cat = state.activeCategory;
+  const filtered = cat === "all" ? [...challenges] : challenges.filter(c => c[5] === cat);
+  state.deck = filtered.length ? filtered : [...challenges];
+  if (shuffle) {
+    state.deck.sort(() => Math.random() - 0.5);
+    state.round = 0;
+  }
+  populateJumpSelect();
+}
+
+function applyFilter() {
+  state.activeCategory = $("categoryFilter").value;
+  buildDeck(true);
+  showChallenge();
+  saveState();
+}
+
+function showChallenge() {
+  stopTimer();
+  const idx = state.round % state.deck.length;
+  const c = state.deck[idx];
+  secondsLeft = c[4];
+  $("roundLabel").textContent = "اللعبة " + (state.round + 1);
+  $("typeLabel").textContent = c[1];
+  $("emoji").textContent = c[0];
+  $("kind").textContent = c[1];
+  $("title").textContent = c[2];
+  $("prompt").textContent = c[3];
+  $("timer").textContent = formatTime(secondsLeft);
+  $("answerBox").textContent = "💡 الحل / ملاحظة المقدّمة: " + (c[6] || "تحدي أداء أو مشاركة حرة.");
+  $("answerBox").classList.add("hidden");
+  $("scoredMsg").textContent = "";
+  if ($("jumpChallengeSelect")) $("jumpChallengeSelect").value = String(idx);
+}
+
+function toggleAnswer() {
+  if (state.role !== "host") return;
+  $("answerBox").classList.toggle("hidden");
+}
+
+function formatTime(s) {
+  const safe = Math.max(0, s);
+  return String(Math.floor(safe / 60)).padStart(2, "0") + ":" + String(safe % 60).padStart(2, "0");
+}
+
+function startTimer() {
+  if (timerInterval) return;
+  if (secondsLeft <= 0) {
+    const c = state.deck[state.round % state.deck.length];
+    secondsLeft = c[4];
+  }
+  playTone(540, 0.1);
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    $("timer").textContent = formatTime(secondsLeft);
+    if (secondsLeft <= 5 && secondsLeft > 0) {
+      playTone(880, 0.08, "square");
+    }
+    if (secondsLeft <= 0) {
+      stopTimer();
+      $("timer").textContent = "انتهى الوقت!";
+      playTone(360, 0.35, "sawtooth");
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function resetTimer() {
+  stopTimer();
+  const c = state.deck[state.round % state.deck.length];
+  secondsLeft = c[4];
+  $("timer").textContent = formatTime(secondsLeft);
+}
+
+function givePoints(delta) {
+  const idx = +$("awardTeam").value;
+  if (!state.teams[idx]) return;
+  state.teams[idx].score += delta;
+  const label = delta > 0 ? `+${delta} نقطة` : `${delta} نقطة`;
+  $("scoredMsg").textContent = `تم تسجيل (${label}) لفريق ${state.teams[idx].name} ⭐`;
+  addFeed(`⭐ تم تسجيل (${label}) لفريق (${state.teams[idx].name}).`);
+  playTone(delta >= 0 ? 740 : 280, 0.18);
+  saveState();
+  renderScores();
+}
+
+function nextChallenge() {
+  state.round++;
+  state.lastBuzz = "";
+  $("buzzBanner").classList.add("hidden");
+  showChallenge();
+  saveState();
+}
+
+function ringBell() {
+  const who = state.playerName || "لاعب";
+  const teamIdx = +$("playerTeamSelect").value || 0;
+  const teamName = state.teams[teamIdx] ? state.teams[teamIdx].name : "";
+  const msg = `🔔 ضغط ${who}${teamName ? ` (${teamName})` : ""} الجرس أولًا!`;
+  state.lastBuzz = msg;
+  $("buzzBanner").textContent = msg;
+  $("buzzBanner").classList.remove("hidden");
+  addFeed(msg);
+  playTone(960, 0.22, "triangle");
+  saveState();
+}
+
+function sendReply() {
+  const txt = $("playerReply").value.trim();
+  if (!txt) return;
+  const who = state.playerName || "لاعب";
+  addFeed(`💬 ${who}: ${txt}`);
+  $("playerReply").value = "";
+  playTone(660, 0.12);
+  saveState();
+}
+
+function sendReaction(emoji) {
+  const who = state.playerName || "لاعب";
+  addFeed(`${emoji} أرسل ${who} تفاعلًا ${emoji}`);
+  playTone(780, 0.1);
+  saveState();
+}
+
+function addFeed(text) {
+  state.feed.push(text);
+  if (state.feed.length > 25) state.feed.shift();
+  renderFeed();
+}
+
+function renderFeed() {
+  if (state.lastBuzz) {
+    $("buzzBanner").textContent = state.lastBuzz;
+    $("buzzBanner").classList.remove("hidden");
+  }
+  $("activityFeed").innerHTML = [...state.feed]
+    .reverse()
+    .map(item => `<div class="feed-item">${escapeHtml(item)}</div>`)
+    .join("");
+}
+
+function renderScores() {
+  const medals = ["🥇","🥈","🥉","🏅","🏅","🏅","🏅","🏅"];
+  const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+  $("scoreboard").innerHTML = sorted
+    .map((t, i) => `
+      <div class="team">
+        <strong>${medals[i] || "🏅"} ${escapeHtml(t.name)}</strong>
+        <span class="score">${t.score}</span>
+        <div class="small">نقطة</div>
+      </div>
+    `)
+    .join("");
+}
+
+function finishGame() {
+  stopTimer();
+  $("game").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+  const top = sorted[0] ? sorted[0].score : 0;
+  const winners = sorted.filter(t => t.score === top);
+  $("winnerName").textContent = winners.map(w => w.name).join(" و ") + ` (${top} نقطة)`;
+  $("finalScores").innerHTML = sorted
+    .map(t => `
+      <div class="team">
+        <strong>${escapeHtml(t.name)}</strong>
+        <span class="score">${t.score}</span>
+        <div class="small">نقطة</div>
+      </div>
+    `)
+    .join("");
+  playTone(880, 0.3, "triangle");
+}
+
+function restartSameTeams() {
+  state.teams = state.teams.map(t => ({ ...t, score: 0 }));
+  state.round = 0;
+  state.feed = ["بدأت لعبة جديدة بنفس الفرق! بالتوفيق للجميع."];
+  state.lastBuzz = "";
+  $("buzzBanner").classList.add("hidden");
+  saveState();
+  $("results").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  buildDeck(true);
+  showChallenge();
+  renderScores();
+  renderFeed();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  $("soundBtn").textContent = soundEnabled ? "🔊 الصوت شغال" : "🔇 الصوت مكتوم";
+}
+
+$("teamCount").addEventListener("change", renderTeamInputs);
+loadState();
+renderTeamInputs();
+setRole(state.role);
+refreshPlayerTeamSelect();
+if (state.hostName) $("hostName").value = state.hostName;
+if (state.playerName) $("playerName").value = state.playerName;
+</script>
+</body>
+</html>
