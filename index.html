@@ -61,6 +61,52 @@ body{
   box-shadow:0 10px 24px rgba(107,29,50,.07);
   margin-bottom:14px;
 }
+.step-title{
+  margin:0 0 8px;
+  color:var(--burgundy);
+  font-size:19px;
+}
+.step-sub{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+.team-setup-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.field-box{
+  background:#fbf2e7;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+}
+.field-box.alt{
+  background:#f7e9ee;
+}
+.field-box label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--burgundy-dark);
+  margin-bottom:6px;
+}
+.inp{
+  width:100%;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fffaf4;
+  color:var(--ink);
+  font-size:15px;
+  font-family:inherit;
+}
+.inp::placeholder{
+  color:var(--muted);
+  font-size:13px;
+}
 .chips{
   display:flex;
   flex-wrap:wrap;
@@ -71,7 +117,7 @@ body{
   border:1px solid var(--border);
   background:var(--soft);
   color:var(--ink);
-  padding:8px 12px;
+  padding:9px 14px;
   border-radius:999px;
   font-size:13px;
   font-weight:bold;
@@ -132,7 +178,7 @@ body{
   text-align:center;
 }
 .mystery-art{
-  font-size:58px;
+  font-size:56px;
   line-height:1.2;
   margin-bottom:8px;
 }
@@ -149,6 +195,25 @@ body{
   margin-top:12px;
   font-size:16px;
   line-height:1.6;
+}
+.judge-bar{
+  margin-top:12px;
+  background:#fbf2e7;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+}
+.judge-title{
+  font-size:13px;
+  font-weight:bold;
+  color:var(--burgundy-dark);
+  margin-bottom:8px;
+  text-align:center;
+}
+.judge-btns{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
 }
 .reaction-box{
   margin-top:12px;
@@ -182,7 +247,6 @@ body{
   margin-top:2px;
 }
 
-/* حركات الرياكشنات المضحكة */
 .anim-bounce{animation:popBounce .65s ease;}
 .anim-wiggle{animation:wiggleCrazy .7s ease;}
 .anim-spin{animation:spinJoy .75s ease;}
@@ -238,6 +302,15 @@ body{
   color:var(--ink);
   border:1px solid var(--border);
 }
+.btn-yes{
+  background:var(--burgundy);
+  color:#fffaf4;
+}
+.btn-no{
+  background:#fffaf4;
+  color:var(--burgundy-dark);
+  border:1px solid var(--border);
+}
 .teams-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -251,33 +324,17 @@ body{
   border:1.5px solid var(--border);
   transition:.2s;
 }
-.team-a{
-  background:#fbf2e7;
-}
-.team-b{
-  background:#f7e9ee;
-}
+.team-a{background:#fbf2e7;}
+.team-b{background:#f7e9ee;}
 .team-card.active-turn{
   transform:translateY(-3px);
   box-shadow:0 10px 22px rgba(107,29,50,.15);
   border:2px solid var(--burgundy);
 }
-.team-name-inp{
-  width:100%;
-  text-align:center;
+.team-title-txt{
   font-weight:bold;
-  font-size:15px;
-  color:var(--ink);
-  background:#fffaf4;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:8px;
-  font-family:inherit;
-}
-.team-name-inp::placeholder{
-  color:var(--muted);
-  font-weight:normal;
-  font-size:13px;
+  font-size:16px;
+  color:var(--burgundy-dark);
 }
 .team-score{
   font-size:32px;
@@ -308,77 +365,116 @@ body{
 <div class="wrap">
   <div class="hero">
     <h1>ليلة وناسة</h1>
-    <p>أسئلة دينية، مواقف واقعية، أمثال بدوية، مدن، وتخمين صور</p>
+    <p>أسئلة دينية، أمثال بدوية، مدن، وتخمين صور</p>
   </div>
 
-  <!-- إعداد الأقسام واستبعاد الصور -->
-  <div class="card">
+  <!-- الخطوة 1: أول ما تدخلين اللعبة تحطين أسماء الفريقين -->
+  <div class="card" id="stepTeams">
+    <h2 class="step-title">1. سمّوا الفريقين أولاً</h2>
+    <p class="step-sub">اكتبوا اسم الفريق الأول واسم الفريق الثاني قبل ما نختار الأقسام ونبدأ.</p>
+    <div class="team-setup-grid">
+      <div class="field-box">
+        <label for="setupTeam0">الفريق الأول</label>
+        <input class="inp" id="setupTeam0" placeholder="اكتبوا اسم الفريق الأول...">
+      </div>
+      <div class="field-box alt">
+        <label for="setupTeam1">الفريق الثاني</label>
+        <input class="inp" id="setupTeam1" placeholder="اكتبوا اسم الفريق الثاني...">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="goToCategoriesStep()">التالي: اختيار الأقسام</button>
+    </div>
+  </div>
+
+  <!-- الخطوة 2: اختيار الأقسام للعبة -->
+  <div class="card hidden" id="stepCategories">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong style="color:var(--burgundy);">اختاري الأقسام للعب:</strong>
+      <h2 class="step-title" style="margin:0;">2. اختاروا الأقسام للعب</h2>
       <button class="chip" id="togglePhotosBtn" onclick="togglePhotosMode()">🖼️ الصور: مفعّلة</button>
     </div>
+    <p class="step-sub" style="margin-top:6px;">اختاري قسم معين أو «الكل»، وبعدين اضغطي ابدأ اللعب.</p>
     <div class="chips" id="catChips"></div>
-  </div>
-
-  <!-- بطاقة السؤال الحالية -->
-  <div class="card">
-    <div class="top-meta">
-      <span class="tag" id="catBadge">قسم</span>
-      <span class="timer-pill" id="timerBadge">⏱️ 20ث</span>
-    </div>
-
-    <div class="q-box">
-      <p class="q-text" id="qText">اضغطي «سؤال جديد» وابدؤوا اللعب!</p>
-      <div class="img-stage hidden" id="photoStage">
-        <div class="mystery-art" id="photoEmoji">🖼️</div>
-        <div class="clue-text" id="photoClue"></div>
-      </div>
-    </div>
-
-    <div class="ans-box hidden" id="ansBox"></div>
-
-    <!-- رياكشن تحفيزي مضحك وحركي -->
-    <div class="reaction-box hidden" id="reactionBox">
-      <div class="reaction-content">
-        <span class="reaction-emoji" id="reactionEmoji">🤪</span>
-        <div>
-          <div class="reaction-title" id="reactionTitle">يا سلام على الذكاء!</div>
-          <div class="reaction-sub" id="reactionSub">الفريق الثاني بدت تطلع عليه علامات الاستفهام</div>
-        </div>
-      </div>
-      <button class="chip" onclick="triggerReaction()">رياكشن ثاني</button>
-    </div>
-
     <div class="btn-row">
-      <button class="btn btn-main" onclick="nextCard()">سؤال / بطاقة جديدة</button>
-      <button class="btn btn-ans" onclick="toggleAnswer()">إظهار الجواب + رياكشن</button>
-      <button class="btn btn-time" onclick="startMiniTimer()">شغّل وقت (20ث)</button>
+      <button class="btn btn-main" onclick="startPlaying()">ابدأ اللعب</button>
+      <button class="btn btn-time" style="grid-column:1 / -1;" onclick="backToTeamsStep()">رجوع لتعديل أسماء الفريقين</button>
     </div>
   </div>
 
-  <!-- نظام الفريقين -->
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong style="color:var(--burgundy);">الدور الحالي: <span id="turnLabel">الفريق الأول</span></strong>
-      <button class="chip" onclick="switchTurn()">تبديل الدور ↻</button>
-    </div>
-
-    <div class="teams-grid">
-      <div class="team-card team-a active-turn" id="team0Card">
-        <input class="team-name-inp" id="team0Name" placeholder="سمّوا الفريق الأول..." oninput="updateTurnLabel()">
-        <div class="team-score" id="team0Score">0</div>
-        <div class="team-btns">
-          <button onclick="changeTeamScore(0, -1)">-</button>
-          <button onclick="changeTeamScore(0, 1)">+</button>
+  <!-- شاشة اللعب -->
+  <div id="gameArea" class="hidden">
+    <div class="card">
+      <div class="top-meta">
+        <span class="tag" id="catBadge">قسم</span>
+        <span class="timer-pill" id="timerBadge">⏱️ 20ث</span>
+        <div style="display:flex;gap:6px;">
+          <button class="chip" onclick="goToCategoriesStep()">تغيير الأقسام</button>
+          <button class="chip" onclick="backToTeamsStep()">تغيير الأسماء</button>
         </div>
       </div>
 
-      <div class="team-card team-b" id="team1Card">
-        <input class="team-name-inp" id="team1Name" placeholder="سمّوا الفريق الثاني..." oninput="updateTurnLabel()">
-        <div class="team-score" id="team1Score">0</div>
-        <div class="team-btns">
-          <button onclick="changeTeamScore(1, -1)">-</button>
-          <button onclick="changeTeamScore(1, 1)">+</button>
+      <div class="q-box">
+        <p class="q-text" id="qText"></p>
+        <div class="img-stage hidden" id="photoStage">
+          <div class="mystery-art" id="photoEmoji">🖼️</div>
+          <div class="clue-text" id="photoClue"></div>
+        </div>
+      </div>
+
+      <div class="ans-box hidden" id="ansBox"></div>
+
+      <!-- حكم الإجابة بعد إظهار الجواب -->
+      <div class="judge-bar hidden" id="judgeBar">
+        <div class="judge-title">الدور الحالي: <span id="judgeTurnName"></span> — وش صار بعد الجواب؟</div>
+        <div class="judge-btns">
+          <button class="btn btn-yes" onclick="markAnswered()">جاوب الفريق (+1 نقطة)</button>
+          <button class="btn btn-no" onclick="markUnanswered()">ما حد جاوب</button>
+        </div>
+      </div>
+
+      <!-- رياكشن تحفيزي مضحك وحركي -->
+      <div class="reaction-box hidden" id="reactionBox">
+        <div class="reaction-content">
+          <span class="reaction-emoji" id="reactionEmoji">🤪</span>
+          <div>
+            <div class="reaction-title" id="reactionTitle"></div>
+            <div class="reaction-sub" id="reactionSub"></div>
+          </div>
+        </div>
+        <button class="chip" onclick="triggerReaction()">رياكشن ثاني</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-main" onclick="nextCard()">سؤال / بطاقة جديدة</button>
+        <button class="btn btn-ans" onclick="revealAnswer()">إظهار الجواب</button>
+        <button class="btn btn-time" onclick="startMiniTimer()">شغّل وقت (20ث)</button>
+      </div>
+    </div>
+
+    <!-- نقاط الفريقين -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--burgundy);">الدور الحالي: <span id="turnLabel"></span></strong>
+        <button class="chip" onclick="switchTurn()">تبديل الدور ↻</button>
+      </div>
+
+      <div class="teams-grid">
+        <div class="team-card team-a active-turn" id="team0Card">
+          <div class="team-title-txt" id="displayTeam0">الفريق الأول</div>
+          <div class="team-score" id="team0Score">0</div>
+          <div class="team-btns">
+            <button onclick="changeTeamScore(0, -1)">-</button>
+            <button onclick="changeTeamScore(0, 1)">+</button>
+          </div>
+        </div>
+
+        <div class="team-card team-b" id="team1Card">
+          <div class="team-title-txt" id="displayTeam1">الفريق الثاني</div>
+          <div class="team-score" id="team1Score">0</div>
+          <div class="team-btns">
+            <button onclick="changeTeamScore(1, -1)">-</button>
+            <button onclick="changeTeamScore(1, 1)">+</button>
+          </div>
         </div>
       </div>
     </div>
@@ -388,31 +484,30 @@ body{
 <script>
 // ===== عدّلي أو زيدي الأسئلة والأمثال والمدن والصور من هنا =====
 const ITEMS = [
-  // أسئلة دينية
-  { cat: "أسئلة دينية", q: "ما هي السورة التي تسمى (قلب القرآن)؟", a: "سورة يس." },
-  { cat: "أسئلة دينية", q: "كم عدد الصلوات المفروضة في اليوم والليلة؟", a: "خمس صلوات." },
-  { cat: "أسئلة دينية", q: "ما أول عمل يُسأل عنه العبد يوم القيامة؟", a: "الصلاة." },
-  { cat: "أسئلة دينية", q: "في أي شهر أُنزل القرآن الكريم؟", a: "في شهر رمضان المبارك." },
+  // أسئلة دينية (أنبياء، رسل، ملائكة، صحابة)
+  { cat: "أسئلة دينية", q: "من هو النبي الذي ابتلعه الحوت ثم تاب ودعا ربه في الظلمات؟", a: "نبي الله يونس عليه السلام." },
+  { cat: "أسئلة دينية", q: "من هو الملك الموكل بالنفخ في الصور يوم القيامة؟", a: "إسرافيل عليه السلام." },
+  { cat: "أسئلة دينية", q: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟", a: "خالد بن الوليد رضي الله عنه." },
+  { cat: "أسئلة دينية", q: "من هم أولو العزم من الرسل الخمسة؟", a: "نوح، وإبراهيم، وموسى، وعيسى، ومحمد عليهم السلام." },
+  { cat: "أسئلة دينية", q: "من هو الصحابي الذي كان أول من جهر بالقرآن في مكة؟", a: "عبد الله بن مسعود رضي الله عنه." },
+  { cat: "أسئلة دينية", q: "من هو الملك الموكل بالوحي إلى الأنبياء والرسل؟", a: "جبريل عليه السلام." },
 
-  // أشياء واقعية
-  { cat: "أشياء واقعية", q: "موقف يومي يصير كثير: تدخل غرفة تبي شيء، وإذا وصلت نسيت وش كنت تبي — وش تسمونه عندكم؟", a: "تأثير العتبة (تنسى اللي جيت عشانه أول ما تغيّر المكان)." },
-  { cat: "أشياء واقعية", q: "وش أكثر شيء يختفي في البيت وقت الطلعة المستعجلة؟", a: "المفاتيح أو الجوال أو العباية/الشيلة." },
-  { cat: "أشياء واقعية", q: "إذا أحد قال لك (بشويش عليك) في جلسة عائلية، وش يقصد؟", a: "خفّف السرعة أو لا تستعجل وتوتر نفسك." },
-
-  // أمثال بدوية واقعية
-  { cat: "أمثال بدوية", q: "وش معنى المثل البدوي: (اللي ما يعرف الصقر يشويه)؟", a: "يعني اللي ما يقدّر قيمة الشيء أو ما يعرف له ممكن يبخسه أو يفرّط فيه." },
-  { cat: "أمثال بدوية", q: "وش معنى المثل: (جارك القريب ولا أخوك البعيد)؟", a: "قرب الجار وسرعة فزعته ووقفته اليومية أحيانًا تكون أقرب في المواقف." },
+  // أمثال بدوية
+  { cat: "أمثال بدوية", q: "وش معنى المثل البدوي: (اللي ما يعرف الصقر يشويه)؟", a: "يعني اللي ما يقدّر قيمة الشيء أو ما يملك خبرته ممكن يبخسه أو يفرّط فيه." },
+  { cat: "أمثال بدوية", q: "وش معنى المثل: (جارك القريب ولا أخوك البعيد)؟", a: "قرب الجار وسرعة فزعته ووقفته اليومية تكون أحيانًا أقرب في المواقف." },
   { cat: "أمثال بدوية", q: "وش معنى المثل: (على قد لحافك مد رجليك)؟", a: "تصرف واصرف بقدر إمكانياتك ولا تكلّف نفسك فوق طاقتها." },
+  { cat: "أمثال بدوية", q: "وش معنى المثل البدوي: (اللي يبي الدح ما يقول أح)؟", a: "اللي يطمح لشيء زين أو يبغى نتيجة كبيرة لازم يصبر على التعب والمشقة." },
 
   // مدن
   { cat: "مدن", q: "مدينة سعودية تُعرف بلقب (عروس البحر الأحمر) — وش هي؟", a: "جدة." },
   { cat: "مدن", q: "واحة نخيل تاريخية مشهورة في المنطقة الشرقية — وش اسمها؟", a: "الأحساء." },
-  { cat: "مدن", q: "مدينة تشتهر بأجوائها الباردة ومزارع الورد والفواكه غرب السعودية — وش هي؟", a: "الطائف." },
+  { cat: "مدن", q: "مدينة تشتهر بأجوائها المعتدلة والباردة ومزارع الورد والفواكه غرب السعودية — وش هي؟", a: "الطائف." },
+  { cat: "مدن", q: "مدينة ساحلية على الخليج العربي تشتهر بالكورنيش والميناء التجاري شرق السعودية — وش هي؟", a: "الدمام." },
 
-  // تخمين صور (يمكن استبعادها بضغطة زر من فوق)
-  { cat: "تخمين صور", isPhoto: true, emoji: "🏜️🌅", clue: "تلميح: رمال ذهبية وهدوء غروب في البر.", q: "خمنوا وش المشهد اللي قدامكم؟", a: "غروب الشمس فوق الكثبان الرملية في البر." },
-  { cat: "تخمين صور", isPhoto: true, emoji: "☕🌴", clue: "تلميح: ضيافة أصيلة وريحة هيل وزعفران.", q: "وش الشيء اللي يجمعنا في أغلب الجلسات؟", a: "القهوة السعودية والتمر." },
-  { cat: "تخمين صور", isPhoto: true, emoji: "🌧️⚡", clue: "تلميح: غيوم داكنة ونسمة باردة تسبق المطر.", q: "وش الحالة الجوية اللي تبشّر بالخير؟", a: "سحابة ممطرة مع برق." }
+  // تخمين صورة (تلميحات ومواقف وصور)
+  { cat: "تخمين صور", isPhoto: true, emoji: "🍂🌬️🌧️", clue: "تلميح: غيوم داكنة ونسمات باردة تسبق مطر وتغيّر الأجواء — هذا أي فصل: خريف ولا شتاء؟", a: "الشتاء (أو بداية الشتاء وتقلبات الأجواء الباردة الممطرة)." },
+  { cat: "تخمين صور", isPhoto: true, emoji: "☕🌴🫖", clue: "تلميح: قهوة سعودية بالهيل والزعفران مع تمر ودلة حاضرة في الجلسات — وش المشهد؟", a: "جلسة ضيافة وقهوة سعودية." },
+  { cat: "تخمين صور", isPhoto: true, emoji: "🏜️🌅🐪", clue: "تلميح: رمال ذهبية ومنظر غروب هادئ في البر — وش المكان؟", a: "الكثبان الرملية وقت الغروب في البر." }
 ];
 
 // ===== رياكشنات تحفيزية مضحكة وحركية =====
@@ -426,21 +521,57 @@ const REACTIONS = [
 ];
 // ================================================================
 
-const CATEGORIES = ["الكل", "أسئلة دينية", "أشياء واقعية", "أمثال بدوية", "مدن", "تخمين صور"];
+const CATEGORIES = ["الكل", "أسئلة دينية", "أمثال بدوية", "مدن", "تخمين صور"];
 const ANIMS = ["anim-bounce", "anim-wiggle", "anim-spin"];
 
+let teamNames = ["الفريق الأول", "الفريق الثاني"];
+let scores = [0, 0];
+let activeTeam = 0;
 let activeCat = "الكل";
 let includePhotos = true;
 let currentItem = null;
-let scores = [0, 0];
-let activeTeam = 0;
 let secLeft = 20;
 let timerId = null;
 
 function init() {
   renderChips();
-  updateTurnLabel();
+  syncTeamDisplay();
+}
+
+function goToCategoriesStep() {
+  const n0 = document.getElementById("setupTeam0").value.trim();
+  const n1 = document.getElementById("setupTeam1").value.trim();
+  teamNames[0] = n0 || "الفريق الأول";
+  teamNames[1] = n1 || "الفريق الثاني";
+  syncTeamDisplay();
+
+  document.getElementById("stepTeams").classList.add("hidden");
+  document.getElementById("gameArea").classList.add("hidden");
+  document.getElementById("stepCategories").classList.remove("hidden");
+}
+
+function backToTeamsStep() {
+  clearInterval(timerId);
+  document.getElementById("stepCategories").classList.add("hidden");
+  document.getElementById("gameArea").classList.add("hidden");
+  document.getElementById("stepTeams").classList.remove("hidden");
+}
+
+function startPlaying() {
+  document.getElementById("stepTeams").classList.add("hidden");
+  document.getElementById("stepCategories").classList.add("hidden");
+  document.getElementById("gameArea").classList.remove("hidden");
+  syncTeamDisplay();
   nextCard();
+}
+
+function syncTeamDisplay() {
+  document.getElementById("displayTeam0").innerText = teamNames[0];
+  document.getElementById("displayTeam1").innerText = teamNames[1];
+  document.getElementById("turnLabel").innerText = teamNames[activeTeam];
+  document.getElementById("judgeTurnName").innerText = teamNames[activeTeam];
+  document.getElementById("team0Card").classList.toggle("active-turn", activeTeam === 0);
+  document.getElementById("team1Card").classList.toggle("active-turn", activeTeam === 1);
 }
 
 function renderChips() {
@@ -455,7 +586,6 @@ function renderChips() {
 function selectCat(cat) {
   activeCat = cat;
   renderChips();
-  nextCard();
 }
 
 function togglePhotosMode() {
@@ -466,7 +596,6 @@ function togglePhotosMode() {
   const btn = document.getElementById("togglePhotosBtn");
   btn.innerText = includePhotos ? "🖼️ الصور: مفعّلة" : "🚫 الصور: مستبعدة";
   renderChips();
-  nextCard();
 }
 
 function getPool() {
@@ -480,7 +609,7 @@ function getPool() {
 function nextCard() {
   const pool = getPool();
   if (!pool.length) {
-    document.getElementById("qText").innerText = "ما في بطاقات بهذي التصفية، جرّبي قسم ثاني.";
+    document.getElementById("qText").innerText = "ما في بطاقات بهذي التصفية، اختاري قسم ثاني.";
     return;
   }
   const candidates = pool.filter(x => x !== currentItem);
@@ -494,6 +623,7 @@ function nextCard() {
   ansBox.classList.add("hidden");
   ansBox.innerText = "الجواب: " + currentItem.a;
 
+  document.getElementById("judgeBar").classList.add("hidden");
   document.getElementById("reactionBox").classList.add("hidden");
 
   const stage = document.getElementById("photoStage");
@@ -508,81 +638,25 @@ function nextCard() {
   resetTimerDisplay();
 }
 
-function toggleAnswer() {
-  const ansBox = document.getElementById("ansBox");
-  const isOpening = ansBox.classList.contains("hidden");
-  ansBox.classList.toggle("hidden");
-  if (isOpening) {
-    triggerReaction();
-  }
+function revealAnswer() {
+  document.getElementById("ansBox").classList.remove("hidden");
+  document.getElementById("judgeBar").classList.remove("hidden");
+  document.getElementById("judgeTurnName").innerText = teamNames[activeTeam];
+  triggerReaction();
 }
 
-function triggerReaction(customText) {
-  const box = document.getElementById("reactionBox");
-  const emojiEl = document.getElementById("reactionEmoji");
-  const r = REACTIONS[Math.floor(Math.random() * REACTIONS.length)];
-
-  box.classList.remove("hidden");
-  document.getElementById("reactionTitle").innerText = customText || r.title;
-  document.getElementById("reactionSub").innerText = r.sub;
-  emojiEl.innerText = r.emoji;
-
-  emojiEl.classList.remove(...ANIMS);
-  void emojiEl.offsetWidth;
-  emojiEl.classList.add(r.anim);
+function markAnswered() {
+  scores[activeTeam] += 1;
+  document.getElementById(`team${activeTeam}Score`).innerText = scores[activeTeam];
+  const answeredTeam = teamNames[activeTeam];
+  document.getElementById("judgeBar").classList.add("hidden");
+  switchTurn();
+  triggerReaction(`🎉 نقطة لصالح ${answeredTeam}! والدور الحين على ${teamNames[activeTeam]}`);
 }
 
-function resetTimerDisplay() {
-  clearInterval(timerId);
-  secLeft = 20;
-  document.getElementById("timerBadge").innerText = `⏱️ ${secLeft}ث`;
-}
-
-function startMiniTimer() {
-  clearInterval(timerId);
-  secLeft = 20;
-  document.getElementById("timerBadge").innerText = `⏳ ${secLeft}ث`;
-  timerId = setInterval(() => {
-    secLeft--;
-    if (secLeft <= 0) {
-      clearInterval(timerId);
-      document.getElementById("timerBadge").innerText = "🔔 انتهى الوقت!";
-      triggerReaction("⏰ خلص الوقت! مين يلحق؟");
-    } else {
-      document.getElementById("timerBadge").innerText = `⏳ ${secLeft}ث`;
-    }
-  }, 1000);
-}
-
-function getTeamName(idx) {
-  const val = document.getElementById(`team${idx}Name`).value.trim();
-  return val || (idx === 0 ? "الفريق الأول" : "الفريق الثاني");
-}
-
-function changeTeamScore(teamIdx, delta) {
-  scores[teamIdx] = Math.max(0, scores[teamIdx] + delta);
-  document.getElementById(`team${teamIdx}Score`).innerText = scores[teamIdx];
-  if (delta > 0) {
-    triggerReaction(`🎉 نقطة لصالح ${getTeamName(teamIdx)}!`);
-  }
-}
-
-function switchTurn() {
-  activeTeam = activeTeam === 0 ? 1 : 0;
-  document.getElementById("team0Card").classList.toggle("active-turn", activeTeam === 0);
-  document.getElementById("team1Card").classList.toggle("active-turn", activeTeam === 1);
-  updateTurnLabel();
-}
-
-function updateTurnLabel() {
-  document.getElementById("turnLabel").innerText = getTeamName(activeTeam);
-}
-
-init();
-</script>
-</body>
-</html>
-
+function markUnanswered() {
+  document.getElementById("judgeBar").classList.add("hidden");
+  switchTurn
 
 
   
