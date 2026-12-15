@@ -3,21 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fdf8f2">
+<meta name="theme-color" content="#f7efe5">
 <title>ليلة وناسة ✨</title>
 <style>
 :root{
-  --bg1:#fdf7f0;
-  --bg2:#eef6fc;
-  --card:#ffffff;
-  --soft:#f7efe9;
-  --ink:#272433;
-  --muted:#676278;
-  --rose:#e57a95;
-  --sky:#5899d6;
-  --lilac:#8d7ae0;
-  --mint:#45a88d;
-  --border:rgba(141,122,224,.18);
+  --bg-beige:#f7efe5;
+  --bg-beige-2:#efe2d2;
+  --card:#fffaf4;
+  --soft:#f3e6d6;
+  --burgundy:#6b1d32;
+  --burgundy-dark:#4d1222;
+  --burgundy-soft:#f6e6eb;
+  --ink:#2e161d;
+  --muted:#6e525a;
+  --border:rgba(107,29,50,.18);
 }
 *{box-sizing:border-box}
 body{
@@ -27,9 +26,9 @@ body{
   font-family:Tahoma, Arial, sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 12% 10%, rgba(229,122,149,.18), transparent 40%),
-    radial-gradient(circle at 88% 15%, rgba(88,153,214,.20), transparent 42%),
-    linear-gradient(160deg, var(--bg1), var(--bg2));
+    radial-gradient(circle at 12% 10%, rgba(107,29,50,.11), transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(158,62,89,.10), transparent 44%),
+    linear-gradient(160deg, var(--bg-beige), var(--bg-beige-2));
 }
 .wrap{
   max-width:680px;
@@ -41,13 +40,13 @@ body{
   border-radius:24px;
   padding:20px 16px;
   text-align:center;
-  box-shadow:0 12px 30px rgba(88,110,150,.08);
+  box-shadow:0 12px 28px rgba(107,29,50,.08);
   margin-bottom:14px;
 }
 .hero h1{
   margin:0;
   font-size:26px;
-  color:var(--lilac);
+  color:var(--burgundy);
 }
 .hero p{
   margin:6px 0 0;
@@ -59,7 +58,7 @@ body{
   border:1px solid var(--border);
   border-radius:22px;
   padding:18px;
-  box-shadow:0 10px 24px rgba(88,110,150,.07);
+  box-shadow:0 10px 24px rgba(107,29,50,.07);
   margin-bottom:14px;
 }
 .chips{
@@ -81,9 +80,9 @@ body{
   transition:.15s;
 }
 .chip.active{
-  background:var(--lilac);
-  color:#fff;
-  border-color:var(--lilac);
+  background:var(--burgundy);
+  color:#fffaf4;
+  border-color:var(--burgundy);
 }
 .top-meta{
   display:flex;
@@ -94,23 +93,24 @@ body{
   margin-bottom:12px;
 }
 .tag{
-  background:#f1ecff;
-  color:var(--lilac);
+  background:var(--burgundy-soft);
+  color:var(--burgundy);
   padding:6px 12px;
   border-radius:999px;
   font-size:12px;
   font-weight:bold;
 }
 .timer-pill{
-  background:#e8f3fe;
-  color:#2b6cb0;
+  background:var(--soft);
+  color:var(--burgundy-dark);
+  border:1px solid var(--border);
   padding:6px 12px;
   border-radius:999px;
   font-size:13px;
   font-weight:bold;
 }
 .q-box{
-  background:linear-gradient(135deg, #fff9f5, #f4f8ff);
+  background:linear-gradient(135deg, #fffdf9, #f7ece0);
   border:1px solid var(--border);
   border-radius:18px;
   padding:18px;
@@ -121,11 +121,12 @@ body{
   line-height:1.65;
   font-weight:bold;
   margin:0;
+  color:var(--ink);
 }
 .img-stage{
   margin-top:14px;
-  background:#f8f9fc;
-  border:1px dashed rgba(88,153,214,.45);
+  background:#fcf6ee;
+  border:1px dashed rgba(107,29,50,.35);
   border-radius:16px;
   padding:16px;
   text-align:center;
@@ -140,15 +141,71 @@ body{
   color:var(--muted);
 }
 .ans-box{
-  background:#eefaf6;
-  border:1px solid rgba(69,168,141,.35);
-  color:#1b5e4b;
+  background:#f7ecef;
+  border:1px solid rgba(107,29,50,.28);
+  color:var(--burgundy-dark);
   border-radius:16px;
   padding:14px 16px;
   margin-top:12px;
   font-size:16px;
   line-height:1.6;
 }
+.reaction-box{
+  margin-top:12px;
+  background:linear-gradient(135deg, #f9ebf0, #f5e8d8);
+  border:1px solid rgba(107,29,50,.28);
+  border-radius:18px;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.reaction-content{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.reaction-emoji{
+  font-size:38px;
+  line-height:1;
+  display:inline-block;
+}
+.reaction-title{
+  font-weight:bold;
+  font-size:15px;
+  color:var(--burgundy-dark);
+}
+.reaction-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* حركات الرياكشنات المضحكة */
+.anim-bounce{animation:popBounce .65s ease;}
+.anim-wiggle{animation:wiggleCrazy .7s ease;}
+.anim-spin{animation:spinJoy .75s ease;}
+
+@keyframes popBounce{
+  0%{transform:scale(.5) translateY(8px)}
+  45%{transform:scale(1.25) translateY(-10px)}
+  70%{transform:scale(.94) translateY(2px)}
+  100%{transform:scale(1) translateY(0)}
+}
+@keyframes wiggleCrazy{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  20%{transform:rotate(-16deg) scale(1.12)}
+  40%{transform:rotate(16deg) scale(1.15)}
+  60%{transform:rotate(-12deg) scale(1.08)}
+  80%{transform:rotate(10deg) scale(1.04)}
+}
+@keyframes spinJoy{
+  0%{transform:rotate(0deg) scale(.7)}
+  60%{transform:rotate(210deg) scale(1.2)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+
 .btn-row{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -167,61 +224,82 @@ body{
 }
 .btn:active{transform:scale(.98)}
 .btn-main{
-  background:linear-gradient(135deg, var(--lilac), var(--rose));
-  color:#fff;
+  background:linear-gradient(135deg, var(--burgundy), #8d2b45);
+  color:#fffaf4;
   grid-column:1 / -1;
 }
 .btn-ans{
-  background:#e6f6f1;
-  color:#1d6b56;
+  background:var(--burgundy-soft);
+  color:var(--burgundy-dark);
+  border:1px solid var(--border);
 }
 .btn-time{
-  background:#eaf3fd;
-  color:#27639c;
-}
-.players-bar{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding-bottom:4px;
-}
-.p-card{
-  min-width:125px;
   background:var(--soft);
+  color:var(--ink);
   border:1px solid var(--border);
-  border-radius:14px;
-  padding:10px;
-  text-align:center;
-  flex-shrink:0;
 }
-.p-card.turn{
-  border-color:var(--rose);
-  background:#fff2f6;
-}
-.p-name{font-weight:bold;font-size:14px;}
-.p-pts{color:var(--lilac);font-weight:bold;font-size:16px;margin:4px 0;}
-.p-btns button{
-  border:none;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:2px 9px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.add-player{
-  display:flex;
-  gap:8px;
+.teams-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
   margin-top:10px;
 }
-.add-player input{
-  flex:1;
+.team-card{
+  border-radius:18px;
+  padding:14px;
+  text-align:center;
+  border:1.5px solid var(--border);
+  transition:.2s;
+}
+.team-a{
+  background:#fbf2e7;
+}
+.team-b{
+  background:#f7e9ee;
+}
+.team-card.active-turn{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(107,29,50,.15);
+  border:2px solid var(--burgundy);
+}
+.team-name-inp{
+  width:100%;
+  text-align:center;
+  font-weight:bold;
+  font-size:15px;
+  color:var(--ink);
+  background:#fffaf4;
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px 12px;
+  border-radius:10px;
+  padding:8px;
   font-family:inherit;
-  font-size:14px;
-  background:#fcfbff;
+}
+.team-name-inp::placeholder{
+  color:var(--muted);
+  font-weight:normal;
+  font-size:13px;
+}
+.team-score{
+  font-size:32px;
+  font-weight:bold;
+  color:var(--burgundy);
+  margin:8px 0;
+}
+.team-btns{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.team-btns button{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fffaf4;
+  color:var(--burgundy-dark);
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
 }
 .hidden{display:none !important;}
 </style>
@@ -229,14 +307,14 @@ body{
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>🌸 ليلة وناسة 🌸</h1>
+    <h1>ليلة وناسة</h1>
     <p>أسئلة دينية، مواقف واقعية، أمثال بدوية، مدن، وتخمين صور</p>
   </div>
 
-  <!-- إعداد الأقسام واستبعاد الصور بسهولة -->
+  <!-- إعداد الأقسام واستبعاد الصور -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong style="color:var(--lilac);">اختاري الأقسام للعب:</strong>
+      <strong style="color:var(--burgundy);">اختاري الأقسام للعب:</strong>
       <button class="chip" id="togglePhotosBtn" onclick="togglePhotosMode()">🖼️ الصور: مفعّلة</button>
     </div>
     <div class="chips" id="catChips"></div>
@@ -259,23 +337,50 @@ body{
 
     <div class="ans-box hidden" id="ansBox"></div>
 
+    <!-- رياكشن تحفيزي مضحك وحركي -->
+    <div class="reaction-box hidden" id="reactionBox">
+      <div class="reaction-content">
+        <span class="reaction-emoji" id="reactionEmoji">🤪</span>
+        <div>
+          <div class="reaction-title" id="reactionTitle">يا سلام على الذكاء!</div>
+          <div class="reaction-sub" id="reactionSub">الفريق الثاني بدت تطلع عليه علامات الاستفهام</div>
+        </div>
+      </div>
+      <button class="chip" onclick="triggerReaction()">رياكشن ثاني</button>
+    </div>
+
     <div class="btn-row">
-      <button class="btn btn-main" onclick="nextCard()">✨ سؤال / بطاقة جديدة</button>
-      <button class="btn btn-ans" onclick="toggleAnswer()">💡 إظهار / إخفاء الجواب</button>
-      <button class="btn btn-time" onclick="startMiniTimer()">⏳ شغّل وقت (20ث)</button>
+      <button class="btn btn-main" onclick="nextCard()">سؤال / بطاقة جديدة</button>
+      <button class="btn btn-ans" onclick="toggleAnswer()">إظهار الجواب + رياكشن</button>
+      <button class="btn btn-time" onclick="startMiniTimer()">شغّل وقت (20ث)</button>
     </div>
   </div>
 
-  <!-- نقاط اللاعبين بالتساوي -->
+  <!-- نظام الفريقين -->
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="color:var(--lilac);">اللاعبون والنقاط (الكل يلعب بنفس الطريقة):</strong>
-      <button class="chip" onclick="nextTurn()">دور اللي بعده ↻</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="color:var(--burgundy);">الدور الحالي: <span id="turnLabel">الفريق الأول</span></strong>
+      <button class="chip" onclick="switchTurn()">تبديل الدور ↻</button>
     </div>
-    <div class="players-bar" id="playersBar"></div>
-    <div class="add-player">
-      <input type="text" id="newName" placeholder="اكتبي اسم لاعب جديد...">
-      <button class="chip active" onclick="addPlayer()">إضافة</button>
+
+    <div class="teams-grid">
+      <div class="team-card team-a active-turn" id="team0Card">
+        <input class="team-name-inp" id="team0Name" placeholder="سمّوا الفريق الأول..." oninput="updateTurnLabel()">
+        <div class="team-score" id="team0Score">0</div>
+        <div class="team-btns">
+          <button onclick="changeTeamScore(0, -1)">-</button>
+          <button onclick="changeTeamScore(0, 1)">+</button>
+        </div>
+      </div>
+
+      <div class="team-card team-b" id="team1Card">
+        <input class="team-name-inp" id="team1Name" placeholder="سمّوا الفريق الثاني..." oninput="updateTurnLabel()">
+        <div class="team-score" id="team1Score">0</div>
+        <div class="team-btns">
+          <button onclick="changeTeamScore(1, -1)">-</button>
+          <button onclick="changeTeamScore(1, 1)">+</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -309,24 +414,32 @@ const ITEMS = [
   { cat: "تخمين صور", isPhoto: true, emoji: "☕🌴", clue: "تلميح: ضيافة أصيلة وريحة هيل وزعفران.", q: "وش الشيء اللي يجمعنا في أغلب الجلسات؟", a: "القهوة السعودية والتمر." },
   { cat: "تخمين صور", isPhoto: true, emoji: "🌧️⚡", clue: "تلميح: غيوم داكنة ونسمة باردة تسبق المطر.", q: "وش الحالة الجوية اللي تبشّر بالخير؟", a: "سحابة ممطرة مع برق." }
 ];
+
+// ===== رياكشنات تحفيزية مضحكة وحركية =====
+const REACTIONS = [
+  { emoji: "🕺💃", title: "قام يرقص من الفرحة!", sub: "جواب بالملي والخصم يطالع مستغرب!", anim: "anim-wiggle" },
+  { emoji: "🤯💥", title: "انفجر المخ من كثر الذكاء!", sub: "ما شاء الله، هذي ما يبيلها تفكير!", anim: "anim-bounce" },
+  { emoji: "🦸‍♀️✨", title: "بطلة الجلسة وصلت!", sub: "اللقب رايح جاي والحماس مولّع!", anim: "anim-spin" },
+  { emoji: "🫣🙈", title: "الفريق الثاني غطى وجهه!", sub: "وش هالحظ والإجابات الجاهزة؟", anim: "anim-wiggle" },
+  { emoji: "🚀🔥", title: "انطلاق صاروخي للنقطة!", sub: "أسرع من رمشة العين والقهوة!", anim: "anim-bounce" },
+  { emoji: "🤡🎉", title: "استعراض بهلواني للانتصار!", sub: "احتفال رسمي قبل لا يبرد الفنجال!", anim: "anim-spin" }
+];
 // ================================================================
 
 const CATEGORIES = ["الكل", "أسئلة دينية", "أشياء واقعية", "أمثال بدوية", "مدن", "تخمين صور"];
+const ANIMS = ["anim-bounce", "anim-wiggle", "anim-spin"];
 
 let activeCat = "الكل";
 let includePhotos = true;
 let currentItem = null;
-let players = [
-  { name: "لاعب 1", pts: 0 },
-  { name: "لاعب 2", pts: 0 }
-];
-let turnIdx = 0;
+let scores = [0, 0];
+let activeTeam = 0;
 let secLeft = 20;
 let timerId = null;
 
 function init() {
   renderChips();
-  renderPlayers();
+  updateTurnLabel();
   nextCard();
 }
 
@@ -381,6 +494,8 @@ function nextCard() {
   ansBox.classList.add("hidden");
   ansBox.innerText = "الجواب: " + currentItem.a;
 
+  document.getElementById("reactionBox").classList.add("hidden");
+
   const stage = document.getElementById("photoStage");
   if (includePhotos && currentItem.isPhoto) {
     stage.classList.remove("hidden");
@@ -394,7 +509,27 @@ function nextCard() {
 }
 
 function toggleAnswer() {
-  document.getElementById("ansBox").classList.toggle("hidden");
+  const ansBox = document.getElementById("ansBox");
+  const isOpening = ansBox.classList.contains("hidden");
+  ansBox.classList.toggle("hidden");
+  if (isOpening) {
+    triggerReaction();
+  }
+}
+
+function triggerReaction(customText) {
+  const box = document.getElementById("reactionBox");
+  const emojiEl = document.getElementById("reactionEmoji");
+  const r = REACTIONS[Math.floor(Math.random() * REACTIONS.length)];
+
+  box.classList.remove("hidden");
+  document.getElementById("reactionTitle").innerText = customText || r.title;
+  document.getElementById("reactionSub").innerText = r.sub;
+  emojiEl.innerText = r.emoji;
+
+  emojiEl.classList.remove(...ANIMS);
+  void emojiEl.offsetWidth;
+  emojiEl.classList.add(r.anim);
 }
 
 function resetTimerDisplay() {
@@ -412,50 +547,42 @@ function startMiniTimer() {
     if (secLeft <= 0) {
       clearInterval(timerId);
       document.getElementById("timerBadge").innerText = "🔔 انتهى الوقت!";
+      triggerReaction("⏰ خلص الوقت! مين يلحق؟");
     } else {
       document.getElementById("timerBadge").innerText = `⏳ ${secLeft}ث`;
     }
   }, 1000);
 }
 
-function addPlayer() {
-  const inp = document.getElementById("newName");
-  const name = inp.value.trim();
-  if (!name) return;
-  players.push({ name, pts: 0 });
-  inp.value = "";
-  renderPlayers();
+function getTeamName(idx) {
+  const val = document.getElementById(`team${idx}Name`).value.trim();
+  return val || (idx === 0 ? "الفريق الأول" : "الفريق الثاني");
 }
 
-function changePts(idx, delta) {
-  players[idx].pts = Math.max(0, players[idx].pts + delta);
-  renderPlayers();
+function changeTeamScore(teamIdx, delta) {
+  scores[teamIdx] = Math.max(0, scores[teamIdx] + delta);
+  document.getElementById(`team${teamIdx}Score`).innerText = scores[teamIdx];
+  if (delta > 0) {
+    triggerReaction(`🎉 نقطة لصالح ${getTeamName(teamIdx)}!`);
+  }
 }
 
-function nextTurn() {
-  if (!players.length) return;
-  turnIdx = (turnIdx + 1) % players.length;
-  renderPlayers();
+function switchTurn() {
+  activeTeam = activeTeam === 0 ? 1 : 0;
+  document.getElementById("team0Card").classList.toggle("active-turn", activeTeam === 0);
+  document.getElementById("team1Card").classList.toggle("active-turn", activeTeam === 1);
+  updateTurnLabel();
 }
 
-function renderPlayers() {
-  const bar = document.getElementById("playersBar");
-  bar.innerHTML = players.map((p, i) => `
-    <div class="p-card ${i === turnIdx ? "turn" : ""}">
-      <div class="p-name">${p.name}</div>
-      <div class="p-pts">${p.pts}</div>
-      <div class="p-btns">
-        <button onclick="changePts(${i}, -1)">-</button>
-        <button onclick="changePts(${i}, 1)">+</button>
-      </div>
-    </div>
-  `).join("");
+function updateTurnLabel() {
+  document.getElementById("turnLabel").innerText = getTeamName(activeTeam);
 }
 
 init();
 </script>
 </body>
 </html>
+
 
 
   
