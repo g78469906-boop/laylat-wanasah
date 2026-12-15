@@ -14,6 +14,7 @@
   --burgundy:#6b1d32;
   --burgundy-dark:#4d1222;
   --burgundy-soft:#f6e6eb;
+  --gold:#b8863b;
   --ink:#2e161d;
   --muted:#6e525a;
   --border:rgba(107,29,50,.18);
@@ -26,12 +27,13 @@ body{
   font-family:Tahoma, Arial, sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(circle at 12% 10%, rgba(107,29,50,.11), transparent 42%),
-    radial-gradient(circle at 88% 15%, rgba(158,62,89,.10), transparent 44%),
+    radial-gradient(circle at 12% 10%, rgba(107,29,50,.12), transparent 42%),
+    radial-gradient(circle at 88% 15%, rgba(184,134,59,.12), transparent 44%),
     linear-gradient(160deg, var(--bg-beige), var(--bg-beige-2));
+  overflow-x:hidden;
 }
 .wrap{
-  max-width:680px;
+  max-width:740px;
   margin:0 auto;
 }
 .hero{
@@ -45,32 +47,58 @@ body{
 }
 .hero h1{
   margin:0;
-  font-size:26px;
+  font-size:28px;
   color:var(--burgundy);
 }
 .hero p{
   margin:6px 0 0;
   color:var(--muted);
-  font-size:14px;
+  font-size:15px;
+}
+.stepper{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-bottom:14px;
+}
+.step-pill{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 8px;
+  text-align:center;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--muted);
+}
+.step-pill.done{
+  background:var(--burgundy-soft);
+  color:var(--burgundy-dark);
+  border-color:rgba(107,29,50,.35);
+}
+.step-pill.current{
+  background:var(--burgundy);
+  color:#fffaf4;
+  border-color:var(--burgundy);
 }
 .card{
   background:var(--card);
   border:1px solid var(--border);
   border-radius:22px;
-  padding:18px;
+  padding:20px;
   box-shadow:0 10px 24px rgba(107,29,50,.07);
   margin-bottom:14px;
 }
 .step-title{
-  margin:0 0 8px;
+  margin:0 0 6px;
   color:var(--burgundy);
-  font-size:19px;
+  font-size:20px;
 }
 .step-sub{
   margin:0 0 14px;
   color:var(--muted);
   font-size:14px;
-  line-height:1.5;
+  line-height:1.55;
 }
 .team-setup-grid{
   display:grid;
@@ -81,31 +109,41 @@ body{
   background:#fbf2e7;
   border:1px solid var(--border);
   border-radius:16px;
-  padding:12px;
+  padding:14px;
 }
 .field-box.alt{
   background:#f7e9ee;
 }
 .field-box label{
   display:block;
-  font-size:13px;
+  font-size:14px;
   font-weight:bold;
   color:var(--burgundy-dark);
   margin-bottom:6px;
 }
 .inp{
   width:100%;
-  padding:11px 12px;
+  padding:13px;
   border-radius:12px;
   border:1px solid var(--border);
   background:#fffaf4;
   color:var(--ink);
-  font-size:15px;
+  font-size:16px;
   font-family:inherit;
 }
 .inp::placeholder{
   color:var(--muted);
   font-size:13px;
+}
+.warn-msg{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:#fdecef;
+  border:1px solid rgba(107,29,50,.28);
+  color:var(--burgundy-dark);
+  font-size:13px;
+  font-weight:bold;
 }
 .chips{
   display:flex;
@@ -117,9 +155,9 @@ body{
   border:1px solid var(--border);
   background:var(--soft);
   color:var(--ink);
-  padding:9px 14px;
+  padding:10px 14px;
   border-radius:999px;
-  font-size:13px;
+  font-size:14px;
   font-weight:bold;
   cursor:pointer;
   font-family:inherit;
@@ -136,35 +174,40 @@ body{
   align-items:center;
   gap:8px;
   flex-wrap:wrap;
-  margin-bottom:12px;
+  margin-bottom:14px;
 }
 .tag{
   background:var(--burgundy-soft);
   color:var(--burgundy);
-  padding:6px 12px;
+  padding:7px 14px;
   border-radius:999px;
-  font-size:12px;
+  font-size:13px;
   font-weight:bold;
 }
 .timer-pill{
   background:var(--soft);
   color:var(--burgundy-dark);
   border:1px solid var(--border);
-  padding:6px 12px;
+  padding:7px 14px;
   border-radius:999px;
-  font-size:13px;
+  font-size:15px;
   font-weight:bold;
+}
+.timer-pill.urgent{
+  background:#fdecef;
+  color:var(--burgundy-dark);
+  border-color:var(--burgundy);
 }
 .q-box{
   background:linear-gradient(135deg, #fffdf9, #f7ece0);
   border:1px solid var(--border);
   border-radius:18px;
-  padding:18px;
+  padding:20px;
   margin-bottom:12px;
 }
 .q-text{
-  font-size:19px;
-  line-height:1.65;
+  font-size:21px;
+  line-height:1.7;
   font-weight:bold;
   margin:0;
   color:var(--ink);
@@ -178,42 +221,58 @@ body{
   text-align:center;
 }
 .mystery-art{
-  font-size:56px;
-  line-height:1.2;
+  font-size:58px;
+  line-height:1.25;
   margin-bottom:8px;
 }
 .clue-text{
-  font-size:14px;
+  font-size:15px;
   color:var(--muted);
+  line-height:1.5;
 }
 .ans-box{
   background:#f7ecef;
   border:1px solid rgba(107,29,50,.28);
   color:var(--burgundy-dark);
   border-radius:16px;
-  padding:14px 16px;
+  padding:15px 16px;
   margin-top:12px;
-  font-size:16px;
-  line-height:1.6;
+  font-size:17px;
+  line-height:1.65;
+  font-weight:bold;
+}
+.surprise-banner{
+  margin-top:12px;
+  background:linear-gradient(135deg, #fff4dc, #f9e6ec);
+  border:1.5px solid var(--gold);
+  color:var(--burgundy-dark);
+  border-radius:16px;
+  padding:12px 15px;
+  font-size:14px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
 }
 .judge-bar{
   margin-top:12px;
   background:#fbf2e7;
   border:1px solid var(--border);
   border-radius:16px;
-  padding:12px;
+  padding:14px;
 }
 .judge-title{
-  font-size:13px;
+  font-size:14px;
   font-weight:bold;
   color:var(--burgundy-dark);
-  margin-bottom:8px;
+  margin-bottom:10px;
   text-align:center;
 }
 .judge-btns{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:8px;
+  gap:10px;
 }
 .reaction-box{
   margin-top:12px;
@@ -232,17 +291,17 @@ body{
   gap:12px;
 }
 .reaction-emoji{
-  font-size:38px;
+  font-size:40px;
   line-height:1;
   display:inline-block;
 }
 .reaction-title{
   font-weight:bold;
-  font-size:15px;
+  font-size:16px;
   color:var(--burgundy-dark);
 }
 .reaction-sub{
-  font-size:12px;
+  font-size:13px;
   color:var(--muted);
   margin-top:2px;
 }
@@ -279,7 +338,7 @@ body{
 .btn{
   border:none;
   border-radius:14px;
-  padding:13px;
+  padding:14px;
   font-size:15px;
   font-weight:bold;
   cursor:pointer;
@@ -291,6 +350,9 @@ body{
   background:linear-gradient(135deg, var(--burgundy), #8d2b45);
   color:#fffaf4;
   grid-column:1 / -1;
+}
+.btn-main.locked{
+  opacity:.55;
 }
 .btn-ans{
   background:var(--burgundy-soft);
@@ -319,7 +381,7 @@ body{
 }
 .team-card{
   border-radius:18px;
-  padding:14px;
+  padding:16px;
   text-align:center;
   border:1.5px solid var(--border);
   transition:.2s;
@@ -333,11 +395,11 @@ body{
 }
 .team-title-txt{
   font-weight:bold;
-  font-size:16px;
+  font-size:17px;
   color:var(--burgundy-dark);
 }
 .team-score{
-  font-size:32px;
+  font-size:36px;
   font-weight:bold;
   color:var(--burgundy);
   margin:8px 0;
@@ -348,69 +410,129 @@ body{
   gap:10px;
 }
 .team-btns button{
-  width:38px;
-  height:38px;
+  width:40px;
+  height:40px;
   border-radius:12px;
   border:1px solid var(--border);
   background:#fffaf4;
   color:var(--burgundy-dark);
-  font-size:18px;
+  font-size:19px;
   font-weight:bold;
   cursor:pointer;
 }
+.winner-box{
+  text-align:center;
+  background:linear-gradient(135deg, #fff7e6, #f8e8ee);
+  border:2px solid var(--burgundy);
+  border-radius:20px;
+  padding:22px 16px;
+  margin-bottom:14px;
+}
+.winner-trophy{
+  font-size:54px;
+  line-height:1.2;
+}
+.winner-name{
+  font-size:24px;
+  font-weight:bold;
+  color:var(--burgundy);
+  margin:8px 0 4px;
+}
+.confetti-piece{
+  position:fixed;
+  top:-16px;
+  width:10px;
+  height:14px;
+  border-radius:3px;
+  pointer-events:none;
+  z-index:999;
+  animation:confettiFall 1.6s linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(540deg);opacity:0}
+}
 .hidden{display:none !important;}
+@media (max-width:520px){
+  .team-setup-grid, .teams-grid, .judge-btns, .btn-row{grid-template-columns:1fr;}
+  .btn-main{grid-column:auto;}
+  .q-text{font-size:19px;}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
     <h1>ليلة وناسة</h1>
-    <p>أسئلة دينية، أمثال بدوية، مدن، وتخمين صور</p>
+    <p>جلسة جماعية — 8 أقسام متنوعة، مفاجآت، ومؤقت 20 ثانية</p>
   </div>
 
-  <!-- الخطوة 1: أول ما تدخلين اللعبة تحطين أسماء الفريقين -->
+  <!-- شريط الخطوات -->
+  <div class="stepper">
+    <div class="step-pill current" id="pill1">1. أسماء الفريقين</div>
+    <div class="step-pill" id="pill2">2. اختيار الأقسام</div>
+    <div class="step-pill" id="pill3">3. اللعب</div>
+  </div>
+
+  <!-- الخطوة 1: إدخال أسماء الفريقين -->
   <div class="card" id="stepTeams">
-    <h2 class="step-title">1. سمّوا الفريقين أولاً</h2>
-    <p class="step-sub">اكتبوا اسم الفريق الأول واسم الفريق الثاني قبل ما نختار الأقسام ونبدأ.</p>
+    <h2 class="step-title">سمّوا الفريقين أولاً</h2>
+    <p class="step-sub">اكتبوا اسم الفريق الأول واسم الفريق الثاني عشان يفتح لكم الانتقال لاختيار الأقسام.</p>
     <div class="team-setup-grid">
       <div class="field-box">
         <label for="setupTeam0">الفريق الأول</label>
-        <input class="inp" id="setupTeam0" placeholder="اكتبوا اسم الفريق الأول...">
+        <input class="inp" id="setupTeam0" placeholder="اكتبوا اسم الفريق الأول..." oninput="refreshTeamLock()">
       </div>
       <div class="field-box alt">
         <label for="setupTeam1">الفريق الثاني</label>
-        <input class="inp" id="setupTeam1" placeholder="اكتبوا اسم الفريق الثاني...">
+        <input class="inp" id="setupTeam1" placeholder="اكتبوا اسم الفريق الثاني..." oninput="refreshTeamLock()">
       </div>
     </div>
+
+    <div class="warn-msg hidden" id="teamWarn">
+      لازم تكتبون اسم الفريق الأول واسم الفريق الثاني قبل الانتقال للأقسام.
+    </div>
+
     <div class="btn-row">
-      <button class="btn btn-main" onclick="goToCategoriesStep()">التالي: اختيار الأقسام</button>
+      <button type="button" class="btn btn-main locked" id="toCategoriesBtn" onclick="goToCategoriesStep()">
+        التالي: اختيار الأقسام
+      </button>
     </div>
   </div>
 
-  <!-- الخطوة 2: اختيار الأقسام للعبة -->
+  <!-- الخطوة 2: اختيار الأقسام -->
   <div class="card hidden" id="stepCategories">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <h2 class="step-title" style="margin:0;">2. اختاروا الأقسام للعب</h2>
-      <button class="chip" id="togglePhotosBtn" onclick="togglePhotosMode()">🖼️ الصور: مفعّلة</button>
+      <h2 class="step-title" style="margin:0;">اختاروا الأقسام للعب</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="chip" id="togglePhotosBtn" onclick="togglePhotosMode()">🖼️ الصور: مفعّلة</button>
+        <button type="button" class="chip" id="toggleSurpriseBtn" onclick="toggleSurpriseMode()">🎁 المفاجآت: مفعّلة</button>
+      </div>
     </div>
-    <p class="step-sub" style="margin-top:6px;">اختاري قسم معين أو «الكل»، وبعدين اضغطي ابدأ اللعب.</p>
+    <p class="step-sub" style="margin-top:6px;">اختاري قسم أو أكثر، أو «الكل»، ثم اضغطي ابدأ اللعب.</p>
     <div class="chips" id="catChips"></div>
     <div class="btn-row">
-      <button class="btn btn-main" onclick="startPlaying()">ابدأ اللعب</button>
-      <button class="btn btn-time" style="grid-column:1 / -1;" onclick="backToTeamsStep()">رجوع لتعديل أسماء الفريقين</button>
+      <button type="button" class="btn btn-main" onclick="startPlaying()">ابدأ اللعب</button>
+      <button type="button" class="btn btn-time" style="grid-column:1 / -1;" onclick="backToTeamsStep()">رجوع لتعديل أسماء الفريقين</button>
     </div>
   </div>
 
-  <!-- شاشة اللعب -->
+  <!-- الخطوة 3: شاشة اللعب -->
   <div id="gameArea" class="hidden">
     <div class="card">
       <div class="top-meta">
         <span class="tag" id="catBadge">قسم</span>
+        <span class="tag" id="progressBadge">بطاقة 1</span>
         <span class="timer-pill" id="timerBadge">⏱️ 20ث</span>
-        <div style="display:flex;gap:6px;">
-          <button class="chip" onclick="goToCategoriesStep()">تغيير الأقسام</button>
-          <button class="chip" onclick="backToTeamsStep()">تغيير الأسماء</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="chip" onclick="goToCategoriesStep()">تغيير الأقسام</button>
+          <button type="button" class="chip" onclick="finishGame()">إنهاء الجلسة 🏆</button>
         </div>
+      </div>
+
+      <div class="surprise-banner hidden" id="surpriseBanner">
+        <span id="surpriseText">🎁 مفاجأة الجولة!</span>
+        <span id="surpriseBadge" class="tag">مفاجأة</span>
       </div>
 
       <div class="q-box">
@@ -427,8 +549,8 @@ body{
       <div class="judge-bar hidden" id="judgeBar">
         <div class="judge-title">الدور الحالي: <span id="judgeTurnName"></span> — وش صار بعد الجواب؟</div>
         <div class="judge-btns">
-          <button class="btn btn-yes" onclick="markAnswered()">جاوب الفريق (+1 نقطة)</button>
-          <button class="btn btn-no" onclick="markUnanswered()">ما حد جاوب</button>
+          <button type="button" class="btn btn-yes" onclick="markAnswered()">جاوب الفريق</button>
+          <button type="button" class="btn btn-no" onclick="markUnanswered()">ما حد جاوب</button>
         </div>
       </div>
 
@@ -441,13 +563,14 @@ body{
             <div class="reaction-sub" id="reactionSub"></div>
           </div>
         </div>
-        <button class="chip" onclick="triggerReaction()">رياكشن ثاني</button>
+        <button type="button" class="chip" onclick="triggerReaction()">رياكشن ثاني</button>
       </div>
 
       <div class="btn-row">
-        <button class="btn btn-main" onclick="nextCard()">سؤال / بطاقة جديدة</button>
-        <button class="btn btn-ans" onclick="revealAnswer()">إظهار الجواب</button>
-        <button class="btn btn-time" onclick="startMiniTimer()">شغّل وقت (20ث)</button>
+        <button type="button" class="btn btn-main" onclick="nextCard()">سؤال / بطاقة جديدة</button>
+        <button type="button" class="btn btn-ans" onclick="revealAnswer()">إظهار الإجابة</button>
+        <button type="button" class="btn btn-time" onclick="skipCard()">تخطي السؤال ⏭️</button>
+        <button type="button" class="btn btn-time" onclick="restartTimer20()">إعادة مؤقت 20ث 🔄</button>
       </div>
     </div>
 
@@ -455,7 +578,7 @@ body{
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="color:var(--burgundy);">الدور الحالي: <span id="turnLabel"></span></strong>
-        <button class="chip" onclick="switchTurn()">تبديل الدور ↻</button>
+        <button type="button" class="chip" onclick="switchTurn()">تبديل الدور ↻</button>
       </div>
 
       <div class="teams-grid">
@@ -463,8 +586,8 @@ body{
           <div class="team-title-txt" id="displayTeam0">الفريق الأول</div>
           <div class="team-score" id="team0Score">0</div>
           <div class="team-btns">
-            <button onclick="changeTeamScore(0, -1)">-</button>
-            <button onclick="changeTeamScore(0, 1)">+</button>
+            <button type="button" onclick="changeTeamScore(0, -1)">-</button>
+            <button type="button" onclick="changeTeamScore(0, 1)">+</button>
           </div>
         </div>
 
@@ -472,191 +595,76 @@ body{
           <div class="team-title-txt" id="displayTeam1">الفريق الثاني</div>
           <div class="team-score" id="team1Score">0</div>
           <div class="team-btns">
-            <button onclick="changeTeamScore(1, -1)">-</button>
-            <button onclick="changeTeamScore(1, 1)">+</button>
+            <button type="button" onclick="changeTeamScore(1, -1)">-</button>
+            <button type="button" onclick="changeTeamScore(1, 1)">+</button>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- الشاشة النهائية لعرض الفائز والنتيجة -->
+  <div class="card hidden" id="finalScreen">
+    <div class="winner-box">
+      <div class="winner-trophy" id="finalTrophy">🏆</div>
+      <div class="tag" id="finalBadge">نتيجة الجلسة</div>
+      <div class="winner-name" id="finalWinnerText">الفائز</div>
+      <p class="step-sub" id="finalSummarySub" style="margin-bottom:0;"></p>
+    </div>
+
+    <div class="teams-grid">
+      <div class="team-card team-a">
+        <div class="team-title-txt" id="finalTeam0Name"></div>
+        <div class="team-score" id="finalTeam0Score">0</div>
+      </div>
+      <div class="team-card team-b">
+        <div class="team-title-txt" id="finalTeam1Name"></div>
+        <div class="team-score" id="finalTeam1Score">0</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-main" onclick="playAgainSameTeams()">لعب جولة جديدة بنفس الفريقين</button>
+      <button type="button" class="btn btn-time" style="grid-column:1 / -1;" onclick="backToTeamsStep()">تغيير أسماء الفريقين</button>
+    </div>
+  </div>
 </div>
 
 <script>
-// ===== عدّلي أو زيدي الأسئلة والأمثال والمدن والصور من هنا =====
 const ITEMS = [
-  // أسئلة دينية (أنبياء، رسل، ملائكة، صحابة)
-  { cat: "أسئلة دينية", q: "من هو النبي الذي ابتلعه الحوت ثم تاب ودعا ربه في الظلمات؟", a: "نبي الله يونس عليه السلام." },
-  { cat: "أسئلة دينية", q: "من هو الملك الموكل بالنفخ في الصور يوم القيامة؟", a: "إسرافيل عليه السلام." },
-  { cat: "أسئلة دينية", q: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟", a: "خالد بن الوليد رضي الله عنه." },
-  { cat: "أسئلة دينية", q: "من هم أولو العزم من الرسل الخمسة؟", a: "نوح، وإبراهيم، وموسى، وعيسى، ومحمد عليهم السلام." },
-  { cat: "أسئلة دينية", q: "من هو الصحابي الذي كان أول من جهر بالقرآن في مكة؟", a: "عبد الله بن مسعود رضي الله عنه." },
-  { cat: "أسئلة دينية", q: "من هو الملك الموكل بالوحي إلى الأنبياء والرسل؟", a: "جبريل عليه السلام." },
+  // 1. كمّل الأغنية
+  { cat: "كمّل الأغنية", q: "تحدّي للمضيف: شغّل مقطعًا معروفًا من جوالك وأوقفه فجأة، وعلى الفريق إكمال البيت أو المقطع التالي!", a: "يُحتسب للفريق إذا أكمل المقطع بشكل صحيح قبل انتهاء 20 ثانية." },
+  { cat: "كمّل الأغنية", q: "تحدّي للمضيف: اختر نشيدًا أو أغنية تراثية من جوالك، أسمعهم أول سطر وأوقف التشغيل — كمّلوا الباقي!", a: "إكمال السطر أو المقطع الصحيح يحسب للفريق." },
+  { cat: "كمّل الأغنية", q: "تحدّي للمضيف: شغّل لحنًا مشهورًا بدون كلمات أو أوقفه عند كلمة مفصلية، وعلى الفريق نطق الكلمة أو المقطع الناقص!", a: "تخمين الكلمة أو المقطع الناقص بدقة يحسب للفريق." },
+  { cat: "كمّل الأغنية", q: "تحدّي للمضيف: شغّل مقطعًا حماسياً لثلاث ثوانٍ فقط ثم أوقفه — خمنوا اسم العمل أو أكملوا سطره!", a: "تحديد المقطع أو إكماله بشكل صحيح يحسب للفريق." },
 
-  // أمثال بدوية
-  { cat: "أمثال بدوية", q: "وش معنى المثل البدوي: (اللي ما يعرف الصقر يشويه)؟", a: "يعني اللي ما يقدّر قيمة الشيء أو ما يملك خبرته ممكن يبخسه أو يفرّط فيه." },
-  { cat: "أمثال بدوية", q: "وش معنى المثل: (جارك القريب ولا أخوك البعيد)؟", a: "قرب الجار وسرعة فزعته ووقفته اليومية تكون أحيانًا أقرب في المواقف." },
-  { cat: "أمثال بدوية", q: "وش معنى المثل: (على قد لحافك مد رجليك)؟", a: "تصرف واصرف بقدر إمكانياتك ولا تكلّف نفسك فوق طاقتها." },
-  { cat: "أمثال بدوية", q: "وش معنى المثل البدوي: (اللي يبي الدح ما يقول أح)؟", a: "اللي يطمح لشيء زين أو يبغى نتيجة كبيرة لازم يصبر على التعب والمشقة." },
+  // 2. الأمثال الشعبية والبدوية
+  { cat: "الأمثال الشعبية والبدوية", q: "أكمل المثل الشعبي: (اللي ما يعرف الصقر...)", a: "...يشويه." },
+  { cat: "الأمثال الشعبية والبدوية", q: "أكمل المثل البدوي: (على قد لحافك...)", a: "...مد رجليك." },
+  { cat: "الأمثال الشعبية والبدوية", q: "وش معنى المثل: (جارك القريب ولا أخوك البعيد)؟", a: "قرب الجار وسرعة فزعته ومشاركته اليومية تكون أحيانًا أقرب عند الحاجة." },
+  { cat: "الأمثال الشعبية والبدوية", q: "أكمل المثل: (اللي يبي الدح...)", a: "...ما يقول أح." },
 
-  // مدن
-  { cat: "مدن", q: "مدينة سعودية تُعرف بلقب (عروس البحر الأحمر) — وش هي؟", a: "جدة." },
-  { cat: "مدن", q: "واحة نخيل تاريخية مشهورة في المنطقة الشرقية — وش اسمها؟", a: "الأحساء." },
-  { cat: "مدن", q: "مدينة تشتهر بأجوائها المعتدلة والباردة ومزارع الورد والفواكه غرب السعودية — وش هي؟", a: "الطائف." },
-  { cat: "مدن", q: "مدينة ساحلية على الخليج العربي تشتهر بالكورنيش والميناء التجاري شرق السعودية — وش هي؟", a: "الدمام." },
+  // 3. وين حنا؟
+  { cat: "وين حنا؟", q: "وين حنا؟ مدينة ساحلية على البحر الأحمر تُلقب بعروس البحر الأحمر وتشتهر بالواجهة البحرية والبلد التاريخية.", a: "جدة." },
+  { cat: "وين حنا؟", q: "وين حنا؟ واحة نخيل عريقة في المنطقة الشرقية تضم ملايين النخيل والعيون التاريخية وجبل القارة.", a: "الأحساء." },
+  { cat: "وين حنا؟", q: "وين حنا؟ مدينة مرتفعة غرب السعودية تشتهر بأجوائها اللطيفة ومزارع الورد والفواكه الموسمية.", a: "الطائف." },
+  { cat: "وين حنا؟", q: "وين حنا؟ عاصمة المملكة وقلبها النابض وتجمع بين الأبراج الحديثة والمعالم التاريخية مثل قصر المصمك.", a: "الرياض." },
 
-  // تخمين صورة (تلميحات ومواقف وصور)
-  { cat: "تخمين صور", isPhoto: true, emoji: "🍂🌬️🌧️", clue: "تلميح: غيوم داكنة ونسمات باردة تسبق مطر وتغيّر الأجواء — هذا أي فصل: خريف ولا شتاء؟", a: "الشتاء (أو بداية الشتاء وتقلبات الأجواء الباردة الممطرة)." },
-  { cat: "تخمين صور", isPhoto: true, emoji: "☕🌴🫖", clue: "تلميح: قهوة سعودية بالهيل والزعفران مع تمر ودلة حاضرة في الجلسات — وش المشهد؟", a: "جلسة ضيافة وقهوة سعودية." },
-  { cat: "تخمين صور", isPhoto: true, emoji: "🏜️🌅🐪", clue: "تلميح: رمال ذهبية ومنظر غروب هادئ في البر — وش المكان؟", a: "الكثبان الرملية وقت الغروب في البر." }
-];
+  // 4. التمثيل
+  { cat: "التمثيل", q: "تمثيل: يمثل لاعب من الفريق (شخص يدور على نظارته أو جواله وهو لابسه أو ماسكه بيده) بدون كلام!", a: "البحث عن الجوال أو النظارة وهي في اليد." },
+  { cat: "التمثيل", q: "تمثيل: يمثل لاعب (شخص يشرب قهوة حارة جدًا وينفخ فيها) وعليه أن يوصّل الفكرة بتمثيله فقط!", a: "القهوة الحارة أو النفخ في الفنجال." },
+  { cat: "التمثيل", q: "تمثيل: يمثل لاعب (موقف تأخر عن الدوام أو الطلعة ويلبس حذاءه بسرعة) بدون نطق أي كلمة!", a: "الاستعجال قبل الطلعة أو التأخر." },
+  { cat: "التمثيل", q: "تمثيل: يمثل لاعب (شخص يحاول يمسك بالون أو فقاعة صابون تطير في الهواء) وعليه إيصال الفكرة بالحركة فقط!", a: "فقاعة الصابون أو البالون الطائر." },
 
-// ===== رياكشنات تحفيزية مضحكة وحركية =====
-const REACTIONS = [
-  { emoji: "🕺💃", title: "قام يرقص من الفرحة!", sub: "جواب بالملي والخصم يطالع مستغرب!", anim: "anim-wiggle" },
-  { emoji: "🤯💥", title: "انفجر المخ من كثر الذكاء!", sub: "ما شاء الله، هذي ما يبيلها تفكير!", anim: "anim-bounce" },
-  { emoji: "🦸‍♀️✨", title: "بطلة الجلسة وصلت!", sub: "اللقب رايح جاي والحماس مولّع!", anim: "anim-spin" },
-  { emoji: "🫣🙈", title: "الفريق الثاني غطى وجهه!", sub: "وش هالحظ والإجابات الجاهزة؟", anim: "anim-wiggle" },
-  { emoji: "🚀🔥", title: "انطلاق صاروخي للنقطة!", sub: "أسرع من رمشة العين والقهوة!", anim: "anim-bounce" },
-  { emoji: "🤡🎉", title: "استعراض بهلواني للانتصار!", sub: "احتفال رسمي قبل لا يبرد الفنجال!", anim: "anim-spin" }
-];
-// ================================================================
+  // 5. تحدي خمس ثوانٍ
+  { cat: "تحدي خمس ثوانٍ", q: "تحدي خمس ثوانٍ: اذكر 3 أشياء تأخذها معك في طلعة بر أو كشتة!", a: "أي 3 أشياء مناسبة للكشتة مثل: القهوة، التمر، الفحم/الحطب، أو الجلسة." },
+  { cat: "تحدي خمس ثوانٍ", q: "تحدي خمس ثوانٍ: سمّ 3 مدن أو محافظات داخل السعودية!", a: "أي 3 مدن أو محافظات صحيحة مثل: الدمام، الخبر، أبها، المدينة المنورة، أو تبوك." },
+  { cat: "تحدي خمس ثوانٍ", q: "تحدي خمس ثوانٍ: اذكر 3 أشياء تضعها على السفرة وقت الضيافة!", a: "أي 3 أشياء ضيافة مثل: القهوة، الشاي، التمر، أو المعمول." },
+  { cat: "تحدي خمس ثوانٍ", q: "تحدي خمس ثوانٍ: سمّ 3 فواكه تُؤكل في الصيف!", a: "أي 3 فواكه صيفية مثل: المانجو، العنب، البطيخ/الحبحب، أو التين." },
 
-const CATEGORIES = ["الكل", "أسئلة دينية", "أمثال بدوية", "مدن", "تخمين صور"];
-const ANIMS = ["anim-bounce", "anim-wiggle", "anim-spin"];
-
-let teamNames = ["الفريق الأول", "الفريق الثاني"];
-let scores = [0, 0];
-let activeTeam = 0;
-let activeCat = "الكل";
-let includePhotos = true;
-let currentItem = null;
-let secLeft = 20;
-let timerId = null;
-
-function init() {
-  renderChips();
-  syncTeamDisplay();
-}
-
-function goToCategoriesStep() {
-  const n0 = document.getElementById("setupTeam0").value.trim();
-  const n1 = document.getElementById("setupTeam1").value.trim();
-  teamNames[0] = n0 || "الفريق الأول";
-  teamNames[1] = n1 || "الفريق الثاني";
-  syncTeamDisplay();
-
-  document.getElementById("stepTeams").classList.add("hidden");
-  document.getElementById("gameArea").classList.add("hidden");
-  document.getElementById("stepCategories").classList.remove("hidden");
-}
-
-function backToTeamsStep() {
-  clearInterval(timerId);
-  document.getElementById("stepCategories").classList.add("hidden");
-  document.getElementById("gameArea").classList.add("hidden");
-  document.getElementById("stepTeams").classList.remove("hidden");
-}
-
-function startPlaying() {
-  document.getElementById("stepTeams").classList.add("hidden");
-  document.getElementById("stepCategories").classList.add("hidden");
-  document.getElementById("gameArea").classList.remove("hidden");
-  syncTeamDisplay();
-  nextCard();
-}
-
-function syncTeamDisplay() {
-  document.getElementById("displayTeam0").innerText = teamNames[0];
-  document.getElementById("displayTeam1").innerText = teamNames[1];
-  document.getElementById("turnLabel").innerText = teamNames[activeTeam];
-  document.getElementById("judgeTurnName").innerText = teamNames[activeTeam];
-  document.getElementById("team0Card").classList.toggle("active-turn", activeTeam === 0);
-  document.getElementById("team1Card").classList.toggle("active-turn", activeTeam === 1);
-}
-
-function renderChips() {
-  const box = document.getElementById("catChips");
-  box.innerHTML = CATEGORIES.map(c => {
-    const disabled = (!includePhotos && c === "تخمين صور");
-    const active = (activeCat === c && !disabled) ? "active" : "";
-    return `<button class="chip ${active}" ${disabled ? "disabled style='opacity:.45'" : ""} onclick="selectCat('${c}')">${c}</button>`;
-  }).join("");
-}
-
-function selectCat(cat) {
-  activeCat = cat;
-  renderChips();
-}
-
-function togglePhotosMode() {
-  includePhotos = !includePhotos;
-  if (!includePhotos && activeCat === "تخمين صور") {
-    activeCat = "الكل";
-  }
-  const btn = document.getElementById("togglePhotosBtn");
-  btn.innerText = includePhotos ? "🖼️ الصور: مفعّلة" : "🚫 الصور: مستبعدة";
-  renderChips();
-}
-
-function getPool() {
-  return ITEMS.filter(item => {
-    if (!includePhotos && item.isPhoto) return false;
-    if (activeCat !== "الكل" && item.cat !== activeCat) return false;
-    return true;
-  });
-}
-
-function nextCard() {
-  const pool = getPool();
-  if (!pool.length) {
-    document.getElementById("qText").innerText = "ما في بطاقات بهذي التصفية، اختاري قسم ثاني.";
-    return;
-  }
-  const candidates = pool.filter(x => x !== currentItem);
-  const list = candidates.length ? candidates : pool;
-  currentItem = list[Math.floor(Math.random() * list.length)];
-
-  document.getElementById("catBadge").innerText = currentItem.cat;
-  document.getElementById("qText").innerText = currentItem.q;
-
-  const ansBox = document.getElementById("ansBox");
-  ansBox.classList.add("hidden");
-  ansBox.innerText = "الجواب: " + currentItem.a;
-
-  document.getElementById("judgeBar").classList.add("hidden");
-  document.getElementById("reactionBox").classList.add("hidden");
-
-  const stage = document.getElementById("photoStage");
-  if (includePhotos && currentItem.isPhoto) {
-    stage.classList.remove("hidden");
-    document.getElementById("photoEmoji").innerText = currentItem.emoji;
-    document.getElementById("photoClue").innerText = currentItem.clue;
-  } else {
-    stage.classList.add("hidden");
-  }
-
-  resetTimerDisplay();
-}
-
-function revealAnswer() {
-  document.getElementById("ansBox").classList.remove("hidden");
-  document.getElementById("judgeBar").classList.remove("hidden");
-  document.getElementById("judgeTurnName").innerText = teamNames[activeTeam];
-  triggerReaction();
-}
-
-function markAnswered() {
-  scores[activeTeam] += 1;
-  document.getElementById(`team${activeTeam}Score`).innerText = scores[activeTeam];
-  const answeredTeam = teamNames[activeTeam];
-  document.getElementById("judgeBar").classList.add("hidden");
-  switchTurn();
-  triggerReaction(`🎉 نقطة لصالح ${answeredTeam}! والدور الحين على ${teamNames[activeTeam]}`);
-}
-
-function markUnanswered() {
-  document.getElementById("judgeBar").classList.add("hidden");
-  switchTurn
+  // 6. مين أنا؟
+  { cat: "مين أنا؟", q: "مين أنا؟ أرافقك في السفر والبيت، أُفتح وأُغلق، وأحفظ داخلي أوراقًا وملابس وأغراضًا مهمة — من أكون؟", a: "الحقيبة / الشنطة." },
+  { cat: "مين أنا؟", q: "مين أنا؟ أكون في السماء ليلًا ونهارًا، أمد الأرض بالنور والدفء، ولا أستطيع الاقتراب من الأرض مباشرة — من أكون؟", a: "
 
 
   
