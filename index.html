@@ -3,627 +3,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172b2a">
-<title>ليلة وناسة ❄️</title>
+<meta name="theme-color" content="#fdf8f2">
+<title>ليلة وناسة ✨</title>
 <style>
 :root{
-  --bg:#102321;
-  --panel:#1b3430;
-  --panel2:#132825;
-  --gold:#e8bd78;
-  --cream:#fff3dc;
-  --muted:#c6d1c5;
-  --red:#c96d59;
-  --green:#5fb48c;
+  --bg1:#fdf7f0;
+  --bg2:#eef6fc;
+  --card:#ffffff;
+  --soft:#f7efe9;
+  --ink:#272433;
+  --muted:#676278;
+  --rose:#e57a95;
+  --sky:#5899d6;
+  --lilac:#8d7ae0;
+  --mint:#45a88d;
+  --border:rgba(141,122,224,.18);
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(circle at top, #1d3c37 0%, var(--bg) 70%);
-  color:var(--cream);
-  font-family:Tahoma, Arial, sans-serif;
   min-height:100vh;
   padding:16px;
+  font-family:Tahoma, Arial, sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(229,122,149,.18), transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(88,153,214,.20), transparent 42%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
 }
-.container{max-width:680px;margin:0 auto;}
-.header{
+.wrap{
+  max-width:680px;
+  margin:0 auto;
+}
+.hero{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:20px 16px;
   text-align:center;
-  padding:18px 14px;
-  background:var(--panel);
-  border:1px solid rgba(232,189,120,.25);
-  border-radius:18px;
-  margin-bottom:16px;
-  box-shadow:0 10px 25px rgba(0,0,0,.25);
-}
-.header h1{margin:0;color:var(--gold);font-size:26px;}
-.header p{margin:6px 0 0;color:var(--muted);font-size:14px;}
-.card{
-  background:var(--panel);
-  border:1px solid rgba(232,189,120,.2);
-  border-radius:18px;
-  padding:18px;
+  box-shadow:0 12px 30px rgba(88,110,150,.08);
   margin-bottom:14px;
 }
+.hero h1{
+  margin:0;
+  font-size:26px;
+  color:var(--lilac);
+}
+.hero p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 10px 24px rgba(88,110,150,.07);
+  margin-bottom:14px;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.chip{
+  border:1px solid var(--border);
+  background:var(--soft);
+  color:var(--ink);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.15s;
+}
+.chip.active{
+  background:var(--lilac);
+  color:#fff;
+  border-color:var(--lilac);
+}
+.top-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.tag{
+  background:#f1ecff;
+  color:var(--lilac);
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:bold;
+}
+.timer-pill{
+  background:#e8f3fe;
+  color:#2b6cb0;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:bold;
+}
+.q-box{
+  background:linear-gradient(135deg, #fff9f5, #f4f8ff);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:12px;
+}
+.q-text{
+  font-size:19px;
+  line-height:1.65;
+  font-weight:bold;
+  margin:0;
+}
+.img-stage{
+  margin-top:14px;
+  background:#f8f9fc;
+  border:1px dashed rgba(88,153,214,.45);
+  border-radius:16px;
+  padding:16px;
+  text-align:center;
+}
+.mystery-art{
+  font-size:58px;
+  line-height:1.2;
+  margin-bottom:8px;
+}
+.clue-text{
+  font-size:14px;
+  color:var(--muted);
+}
+.ans-box{
+  background:#eefaf6;
+  border:1px solid rgba(69,168,141,.35);
+  color:#1b5e4b;
+  border-radius:16px;
+  padding:14px 16px;
+  margin-top:12px;
+  font-size:16px;
+  line-height:1.6;
+}
+.btn-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
 .btn{
-  width:100%;
-  padding:13px;
   border:none;
-  border-radius:12px;
+  border-radius:14px;
+  padding:13px;
   font-size:15px;
   font-weight:bold;
   cursor:pointer;
   font-family:inherit;
   transition:.15s;
-  margin-top:8px;
 }
 .btn:active{transform:scale(.98)}
-.btn-gold{background:var(--gold);color:#102321;}
-.btn-green{background:var(--green);color:#102321;}
-.btn-red{background:var(--red);color:#fff;}
-.btn-dark{background:var(--panel2);color:var(--cream);border:1px solid rgba(232,189,120,.3);}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.avatar-grid{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
+.btn-main{
+  background:linear-gradient(135deg, var(--lilac), var(--rose));
+  color:#fff;
+  grid-column:1 / -1;
+}
+.btn-ans{
+  background:#e6f6f1;
+  color:#1d6b56;
+}
+.btn-time{
+  background:#eaf3fd;
+  color:#27639c;
+}
+.players-bar{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+.p-card{
+  min-width:125px;
+  background:var(--soft);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px;
+  text-align:center;
+  flex-shrink:0;
+}
+.p-card.turn{
+  border-color:var(--rose);
+  background:#fff2f6;
+}
+.p-name{font-weight:bold;font-size:14px;}
+.p-pts{color:var(--lilac);font-weight:bold;font-size:16px;margin:4px 0;}
+.p-btns button{
+  border:none;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:2px 9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.add-player{
+  display:flex;
   gap:8px;
   margin-top:10px;
 }
-.avatar-btn{
-  background:var(--panel2);
-  border:2px solid rgba(232,189,120,.2);
+.add-player input{
+  flex:1;
+  border:1px solid var(--border);
   border-radius:12px;
-  padding:10px 6px;
-  color:var(--cream);
+  padding:10px 12px;
   font-family:inherit;
-  cursor:pointer;
-  text-align:center;
-}
-.avatar-btn.active{
-  border-color:var(--gold);
-  background:rgba(232,189,120,.16);
-}
-.avatar-emoji{font-size:28px;display:block;margin-bottom:4px;}
-.avatar-name{font-size:12px;color:var(--muted);}
-input{
-  width:100%;
-  padding:12px;
-  border-radius:12px;
-  border:1px solid rgba(232,189,120,.35);
-  background:var(--panel2);
-  color:var(--cream);
-  font-size:15px;
-  font-family:inherit;
-  margin-top:8px;
-}
-.timer-box{
-  background:var(--panel2);
-  border:2px solid var(--gold);
-  border-radius:16px;
-  padding:16px;
-  text-align:center;
-  margin:12px 0;
-}
-.timer-num{font-size:48px;font-weight:bold;color:var(--gold);line-height:1.1;}
-.badge{
-  display:inline-block;
-  padding:5px 12px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  background:rgba(232,189,120,.15);
-  color:var(--gold);
-  margin-bottom:8px;
-}
-.round-box{
-  background:var(--panel2);
-  padding:16px;
-  border-radius:14px;
-  border-right:4px solid var(--gold);
-  margin:10px 0;
-}
-.round-title{color:var(--gold);font-size:19px;font-weight:bold;margin:0 0 6px;}
-.round-desc{color:var(--cream);font-size:16px;line-height:1.6;margin:0;}
-.player-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:var(--panel2);
-  padding:10px 14px;
-  border-radius:12px;
-  margin-top:8px;
-}
-.score-controls{display:flex;align-items:center;gap:8px;}
-.mini-btn{
-  background:var(--gold);
-  color:#102321;
-  border:none;
-  border-radius:8px;
-  min-width:32px;
-  height:32px;
-  padding:0 8px;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
+  font-size:14px;
+  background:#fcfbff;
 }
 .hidden{display:none !important;}
-.small-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px;}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <h1>❄️ ليلة وناسة ❄️</h1>
-    <p>جلسة العائلة الشتوية التفاعلية</p>
+<div class="wrap">
+  <div class="hero">
+    <h1>🌸 ليلة وناسة 🌸</h1>
+    <p>أسئلة دينية، مواقف واقعية، أمثال بدوية، مدن، وتخمين صور</p>
   </div>
 
-  <!-- اختيار الدور -->
-  <div id="roleView" class="card">
-    <h3 style="margin-top:0;color:var(--gold)">حياكم الله في ليلة وناسة!</h3>
-    <p class="small-note">اختاري طريقة الدخول:</p>
-    <button class="btn btn-gold" onclick="showHostView()">👑 مقدّمة الجلسة (التحكم الكامل)</button>
-    <button class="btn btn-dark" onclick="showPlayerJoin()">🎮 دخول مشارك / لاعب</button>
+  <!-- إعداد الأقسام واستبعاد الصور بسهولة -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="color:var(--lilac);">اختاري الأقسام للعب:</strong>
+      <button class="chip" id="togglePhotosBtn" onclick="togglePhotosMode()">🖼️ الصور: مفعّلة</button>
+    </div>
+    <div class="chips" id="catChips"></div>
   </div>
 
-  <!-- لوحة المقدمة -->
-  <div id="hostView" class="hidden">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="badge" id="hostStatusBadge">🟡 بانتظار البدء</span>
-        <div style="display:flex;gap:6px;">
-          <button class="mini-btn" onclick="resetAll()">تصفير</button>
-          <button class="mini-btn" onclick="showRoleView()">الرئيسية</button>
-        </div>
-      </div>
-
-      <input type="text" id="hostDbInput" placeholder="رابط Firebase للمزامنة (https://...)">
-      <div class="grid-2">
-        <button class="btn btn-green" onclick="copyPlayerLink()">🔗 نسخ رابط اللاعبين</button>
-        <button class="btn btn-dark" onclick="saveHostDb()">💾 حفظ الرابط</button>
-      </div>
-      <p id="hostMsg" class="small-note" style="color:var(--green);"></p>
+  <!-- بطاقة السؤال الحالية -->
+  <div class="card">
+    <div class="top-meta">
+      <span class="tag" id="catBadge">قسم</span>
+      <span class="timer-pill" id="timerBadge">⏱️ 20ث</span>
     </div>
 
-    <div class="card">
-      <div class="round-box">
-        <div class="round-title" id="hostRoundTitle"></div>
-        <p class="round-desc" id="hostRoundDesc"></p>
-      </div>
-      <div class="grid-2">
-        <button class="btn btn-gold" onclick="startSession()">▶️ بدء اللعبة</button>
-        <button class="btn btn-dark" onclick="goNextRound()">⏭️ الجولة التالية</button>
+    <div class="q-box">
+      <p class="q-text" id="qText">اضغطي «سؤال جديد» وابدؤوا اللعب!</p>
+      <div class="img-stage hidden" id="photoStage">
+        <div class="mystery-art" id="photoEmoji">🖼️</div>
+        <div class="clue-text" id="photoClue"></div>
       </div>
     </div>
 
-    <div class="card">
-      <h4 style="margin:0;color:var(--gold)">⏱️ التحكم بالتايمر</h4>
-      <div class="timer-box">
-        <div class="timer-num" id="hostTimer">60</div>
-        <div class="small-note" id="hostTimerLabel">متوقف</div>
-      </div>
-      <div class="grid-2">
-        <button class="btn btn-green" onclick="toggleTimer(true)">▶️ تشغيل التايمر</button>
-        <button class="btn btn-red" onclick="toggleTimer(false)">⏸️ إيقاف التايمر</button>
-      </div>
-      <div class="grid-2">
-        <button class="btn btn-dark" onclick="setTimerSeconds(60)">⏱️ 60 ثانية</button>
-        <button class="btn btn-dark" onclick="setTimerSeconds(30)">⏱️ 30 ثانية</button>
-      </div>
-    </div>
+    <div class="ans-box hidden" id="ansBox"></div>
 
-    <!-- متابعة من دخل ومن لم يدخل -->
-    <div class="card">
-      <h4 style="margin:0;color:var(--gold)">👀 متابعة الحضور والأسماء (<span id="hostPlayersCount">0</span> دخلوا)</h4>
-      <div id="hostPlayersList"></div>
-
-      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(232,189,120,.15);">
-        <div class="small-note" style="margin-top:0;">قائمة أسماء متوقعة (اختياري): اكتبي اسم مفصول بفاصلة مثل: سارة، نورة، امتنان</div>
-        <div style="display:flex;gap:8px;margin-top:6px;">
-          <input type="text" id="expectedNamesInput" placeholder="مثال: سارة، نورة، امتنان" style="margin-top:0;">
-          <button class="mini-btn" style="height:44px;padding:0 12px;" onclick="saveExpectedList()">حفظ</button>
-        </div>
-        <div id="missingNamesBox" class="small-note"></div>
-      </div>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="nextCard()">✨ سؤال / بطاقة جديدة</button>
+      <button class="btn btn-ans" onclick="toggleAnswer()">💡 إظهار / إخفاء الجواب</button>
+      <button class="btn btn-time" onclick="startMiniTimer()">⏳ شغّل وقت (20ث)</button>
     </div>
   </div>
 
-  <!-- شاشة دخول اللاعب -->
-  <div id="playerJoinView" class="card hidden">
-    <h3 style="margin-top:0;color:var(--gold)">❄️ أهلاً بك في ليلة وناسة</h3>
-    <p class="small-note">اكتب اسمك واختر شخصيتك الكرتونية عشان تبدأ:</p>
-    <input type="text" id="playerNameInput" placeholder="اكتب اسمك هنا...">
-
-    <div class="avatar-grid" id="avatarGrid"></div>
-
-    <button class="btn btn-gold" onclick="enterGameAsPlayer()">دخول الجلسة 🚀</button>
-    <button class="btn btn-dark" onclick="showRoleView()">رجوع</button>
-  </div>
-
-  <!-- شاشة اللاعب -->
-  <div id="playerGameView" class="hidden">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="badge"><span id="pAvatarDisplay">🦊</span> <span id="pNameDisplay"></span></span>
-        <span class="badge">نقاطك: <span id="pScoreDisplay">0</span></span>
-      </div>
-      <div class="round-box">
-        <div class="round-title" id="pRoundTitle"></div>
-        <p class="round-desc" id="pRoundDesc"></p>
-      </div>
-      <div class="timer-box">
-        <div class="timer-num" id="pTimer">60</div>
-        <div class="small-note" id="pTimerLabel">متوقف</div>
-      </div>
+  <!-- نقاط اللاعبين بالتساوي -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="color:var(--lilac);">اللاعبون والنقاط (الكل يلعب بنفس الطريقة):</strong>
+      <button class="chip" onclick="nextTurn()">دور اللي بعده ↻</button>
     </div>
-
-    <div class="card">
-      <h4 style="margin:0;color:var(--gold)">👥 اللاعبون في الجلسة</h4>
-      <div id="pLeaderboard"></div>
+    <div class="players-bar" id="playersBar"></div>
+    <div class="add-player">
+      <input type="text" id="newName" placeholder="اكتبي اسم لاعب جديد...">
+      <button class="chip active" onclick="addPlayer()">إضافة</button>
     </div>
   </div>
 </div>
 
 <script>
-// ===== إعدادات سهلة التعديل =====
-const CONFIG = {
-  defaultSeconds: 60,
-  defaultDbUrl: ""
-};
+// ===== عدّلي أو زيدي الأسئلة والأمثال والمدن والصور من هنا =====
+const ITEMS = [
+  // أسئلة دينية
+  { cat: "أسئلة دينية", q: "ما هي السورة التي تسمى (قلب القرآن)؟", a: "سورة يس." },
+  { cat: "أسئلة دينية", q: "كم عدد الصلوات المفروضة في اليوم والليلة؟", a: "خمس صلوات." },
+  { cat: "أسئلة دينية", q: "ما أول عمل يُسأل عنه العبد يوم القيامة؟", a: "الصلاة." },
+  { cat: "أسئلة دينية", q: "في أي شهر أُنزل القرآن الكريم؟", a: "في شهر رمضان المبارك." },
 
-const AVATARS = [
-  { id: "fox", emoji: "🦊", label: "ثعلب شتوي" },
-  { id: "penguin", emoji: "🐧", label: "بطريق" },
-  { id: "bear", emoji: "🐻‍❄️", label: "دب قطبي" },
-  { id: "owl", emoji: "🦉", label: "بومة" },
-  { id: "bunny", emoji: "🐰", label: "أرنب" },
-  { id: "deer", emoji: "🦌", label: "غزال" }
+  // أشياء واقعية
+  { cat: "أشياء واقعية", q: "موقف يومي يصير كثير: تدخل غرفة تبي شيء، وإذا وصلت نسيت وش كنت تبي — وش تسمونه عندكم؟", a: "تأثير العتبة (تنسى اللي جيت عشانه أول ما تغيّر المكان)." },
+  { cat: "أشياء واقعية", q: "وش أكثر شيء يختفي في البيت وقت الطلعة المستعجلة؟", a: "المفاتيح أو الجوال أو العباية/الشيلة." },
+  { cat: "أشياء واقعية", q: "إذا أحد قال لك (بشويش عليك) في جلسة عائلية، وش يقصد؟", a: "خفّف السرعة أو لا تستعجل وتوتر نفسك." },
+
+  // أمثال بدوية واقعية
+  { cat: "أمثال بدوية", q: "وش معنى المثل البدوي: (اللي ما يعرف الصقر يشويه)؟", a: "يعني اللي ما يقدّر قيمة الشيء أو ما يعرف له ممكن يبخسه أو يفرّط فيه." },
+  { cat: "أمثال بدوية", q: "وش معنى المثل: (جارك القريب ولا أخوك البعيد)؟", a: "قرب الجار وسرعة فزعته ووقفته اليومية أحيانًا تكون أقرب في المواقف." },
+  { cat: "أمثال بدوية", q: "وش معنى المثل: (على قد لحافك مد رجليك)؟", a: "تصرف واصرف بقدر إمكانياتك ولا تكلّف نفسك فوق طاقتها." },
+
+  // مدن
+  { cat: "مدن", q: "مدينة سعودية تُعرف بلقب (عروس البحر الأحمر) — وش هي؟", a: "جدة." },
+  { cat: "مدن", q: "واحة نخيل تاريخية مشهورة في المنطقة الشرقية — وش اسمها؟", a: "الأحساء." },
+  { cat: "مدن", q: "مدينة تشتهر بأجوائها الباردة ومزارع الورد والفواكه غرب السعودية — وش هي؟", a: "الطائف." },
+
+  // تخمين صور (يمكن استبعادها بضغطة زر من فوق)
+  { cat: "تخمين صور", isPhoto: true, emoji: "🏜️🌅", clue: "تلميح: رمال ذهبية وهدوء غروب في البر.", q: "خمنوا وش المشهد اللي قدامكم؟", a: "غروب الشمس فوق الكثبان الرملية في البر." },
+  { cat: "تخمين صور", isPhoto: true, emoji: "☕🌴", clue: "تلميح: ضيافة أصيلة وريحة هيل وزعفران.", q: "وش الشيء اللي يجمعنا في أغلب الجلسات؟", a: "القهوة السعودية والتمر." },
+  { cat: "تخمين صور", isPhoto: true, emoji: "🌧️⚡", clue: "تلميح: غيوم داكنة ونسمة باردة تسبق المطر.", q: "وش الحالة الجوية اللي تبشّر بالخير؟", a: "سحابة ممطرة مع برق." }
 ];
+// ================================================================
 
-const ROUNDS = [
-  { title: "الجولة 1: تحدي الحروف 🔤", desc: "أسرع إجابة تبدأ بحرف (م) في فئة تحددها المقدّمة!" },
-  { title: "الجولة 2: خمن المثل 🗣️", desc: "المقدّمة تشرح المثل بدون ذكر كلماته، وأسرع جواب صحيح يكسب نقطة." },
-  { title: "الجولة 3: تحدي الصور 📱", desc: "أسرع مشارك يرفع صورة شتوية من جواله حسب طلب المقدّمة." },
-  { title: "الجولة 4: أسئلة سريعة ⚡", desc: "سؤال سريع من المقدّمة، واللي يجاوب أول ياخذ النقطة." },
-  { title: "الجولة 5: الجولة الختامية 👑", desc: "جولة الحسم! نقاط مضاعفة للي يفوز." }
+const CATEGORIES = ["الكل", "أسئلة دينية", "أشياء واقعية", "أمثال بدوية", "مدن", "تخمين صور"];
+
+let activeCat = "الكل";
+let includePhotos = true;
+let currentItem = null;
+let players = [
+  { name: "لاعب 1", pts: 0 },
+  { name: "لاعب 2", pts: 0 }
 ];
-// ================================
+let turnIdx = 0;
+let secLeft = 20;
+let timerId = null;
 
-let dbUrl = CONFIG.defaultDbUrl;
-let selectedAvatar = AVATARS[0];
-let playerId = localStorage.getItem("lw_pid") || ("u_" + Math.random().toString(36).slice(2, 8));
-localStorage.setItem("lw_pid", playerId);
+function init() {
+  renderChips();
+  renderPlayers();
+  nextCard();
+}
 
-let state = {
-  started: false,
-  roundIndex: 0,
-  seconds: CONFIG.defaultSeconds,
-  running: false,
-  players: {},
-  expectedNames: []
-};
+function renderChips() {
+  const box = document.getElementById("catChips");
+  box.innerHTML = CATEGORIES.map(c => {
+    const disabled = (!includePhotos && c === "تخمين صور");
+    const active = (activeCat === c && !disabled) ? "active" : "";
+    return `<button class="chip ${active}" ${disabled ? "disabled style='opacity:.45'" : ""} onclick="selectCat('${c}')">${c}</button>`;
+  }).join("");
+}
 
-let timerHandle = null;
-let syncHandle = null;
+function selectCat(cat) {
+  activeCat = cat;
+  renderChips();
+  nextCard();
+}
 
-window.onload = function() {
-  buildAvatarPicker();
-  const params = new URLSearchParams(window.location.search);
-  const urlDb = params.get("db");
-  const savedDb = localStorage.getItem("lw_db");
-  dbUrl = (urlDb || savedDb || CONFIG.defaultDbUrl || "").trim().replace(/\/$/, "");
-  if (dbUrl) localStorage.setItem("lw_db", dbUrl);
-
-  if (params.get("play") === "1") {
-    showPlayerJoin();
+function togglePhotosMode() {
+  includePhotos = !includePhotos;
+  if (!includePhotos && activeCat === "تخمين صور") {
+    activeCat = "الكل";
   }
-  renderAll();
-};
-
-function buildAvatarPicker() {
-  const grid = document.getElementById("avatarGrid");
-  grid.innerHTML = AVATARS.map((av, idx) => `
-    <button type="button" class="avatar-btn ${idx === 0 ? "active" : ""}" id="av_${av.id}" onclick="chooseAvatar('${av.id}')">
-      <span class="avatar-emoji">${av.emoji}</span>
-      <span class="avatar-name">${av.label}</span>
-    </button>
-  `).join("");
+  const btn = document.getElementById("togglePhotosBtn");
+  btn.innerText = includePhotos ? "🖼️ الصور: مفعّلة" : "🚫 الصور: مستبعدة";
+  renderChips();
+  nextCard();
 }
 
-function chooseAvatar(id) {
-  const found = AVATARS.find(a => a.id === id);
-  if (!found) return;
-  selectedAvatar = found;
-  document.querySelectorAll(".avatar-btn").forEach(btn => btn.classList.remove("active"));
-  document.getElementById("av_" + id).classList.add("active");
-}
-
-function hideScreens() {
-  ["roleView", "hostView", "playerJoinView", "playerGameView"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
+function getPool() {
+  return ITEMS.filter(item => {
+    if (!includePhotos && item.isPhoto) return false;
+    if (activeCat !== "الكل" && item.cat !== activeCat) return false;
+    return true;
   });
 }
 
-function showRoleView() {
-  hideScreens();
-  document.getElementById("roleView").classList.remove("hidden");
-}
-
-function showHostView() {
-  hideScreens();
-  document.getElementById("hostView").classList.remove("hidden");
-  document.getElementById("hostDbInput").value = dbUrl;
-  startSyncLoop(true);
-  renderAll();
-}
-
-function showPlayerJoin() {
-  hideScreens();
-  document.getElementById("playerJoinView").classList.remove("hidden");
-  const savedName = localStorage.getItem("lw_pname");
-  if (savedName) document.getElementById("playerNameInput").value = savedName;
-}
-
-function saveHostDb() {
-  const val = document.getElementById("hostDbInput").value.trim().replace(/\/$/, "");
-  if (val && !val.startsWith("https://")) {
-    document.getElementById("hostMsg").innerText = "⚠️ لازم يبدأ الرابط بـ https://";
+function nextCard() {
+  const pool = getPool();
+  if (!pool.length) {
+    document.getElementById("qText").innerText = "ما في بطاقات بهذي التصفية، جرّبي قسم ثاني.";
     return;
   }
-  dbUrl = val;
-  localStorage.setItem("lw_db", dbUrl);
-  document.getElementById("hostMsg").innerText = dbUrl ? "✅ تم حفظ رابط المزامنة." : "تم إزالة رابط المزامنة.";
-  pullRemoteState();
+  const candidates = pool.filter(x => x !== currentItem);
+  const list = candidates.length ? candidates : pool;
+  currentItem = list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById("catBadge").innerText = currentItem.cat;
+  document.getElementById("qText").innerText = currentItem.q;
+
+  const ansBox = document.getElementById("ansBox");
+  ansBox.classList.add("hidden");
+  ansBox.innerText = "الجواب: " + currentItem.a;
+
+  const stage = document.getElementById("photoStage");
+  if (includePhotos && currentItem.isPhoto) {
+    stage.classList.remove("hidden");
+    document.getElementById("photoEmoji").innerText = currentItem.emoji;
+    document.getElementById("photoClue").innerText = currentItem.clue;
+  } else {
+    stage.classList.add("hidden");
+  }
+
+  resetTimerDisplay();
 }
 
-function copyPlayerLink() {
-  const base = window.location.origin + window.location.pathname;
-  const link = dbUrl ? `${base}?play=1&db=${encodeURIComponent(dbUrl)}` : `${base}?play=1`;
-  navigator.clipboard.writeText(link).then(() => {
-    document.getElementById("hostMsg").innerText = "✅ تم نسخ رابط اللاعبين! أرسليه في القروب.";
-  }).catch(() => {
-    prompt("انسخي الرابط وأرسليه في القروب:", link);
-  });
+function toggleAnswer() {
+  document.getElementById("ansBox").classList.toggle("hidden");
 }
 
-async function pullRemoteState() {
-  if (!dbUrl) return;
-  try {
-    const res = await fetch(`${dbUrl}/room.json`);
-    const data = await res.json();
-    if (data) {
-      state.started = !!data.started;
-      state.roundIndex = data.roundIndex || 0;
-      if (!state.running && typeof data.seconds === "number") {
-        state.seconds = data.seconds;
-      }
-      state.running = !!data.running;
-      state.players = data.players || {};
-      state.expectedNames = data.expectedNames || [];
-      renderAll();
-    }
-  } catch (e) {}
+function resetTimerDisplay() {
+  clearInterval(timerId);
+  secLeft = 20;
+  document.getElementById("timerBadge").innerText = `⏱️ ${secLeft}ث`;
 }
 
-async function pushRemoteState(patchObj) {
-  if (!dbUrl) return;
-  try {
-    await fetch(`${dbUrl}/room.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patchObj)
-    });
-  } catch (e) {}
-}
-
-function startSyncLoop(isHostMode) {
-  if (syncHandle) clearInterval(syncHandle);
-  pullRemoteState();
-  syncHandle = setInterval(() => {
-    if (!dbUrl) return;
-    if (isHostMode) {
-      fetch(`${dbUrl}/room/players.json`).then(r => r.json()).then(p => {
-        state.players = p || {};
-        renderPlayers();
-      }).catch(() => {});
+function startMiniTimer() {
+  clearInterval(timerId);
+  secLeft = 20;
+  document.getElementById("timerBadge").innerText = `⏳ ${secLeft}ث`;
+  timerId = setInterval(() => {
+    secLeft--;
+    if (secLeft <= 0) {
+      clearInterval(timerId);
+      document.getElementById("timerBadge").innerText = "🔔 انتهى الوقت!";
     } else {
-      pullRemoteState();
+      document.getElementById("timerBadge").innerText = `⏳ ${secLeft}ث`;
     }
-  }, 1500);
+  }, 1000);
 }
 
-function startSession() {
-  state.started = true;
-  state.roundIndex = 0;
-  pushRemoteState({ started: true, roundIndex: 0 });
-  renderAll();
-}
-
-function goNextRound() {
-  state.started = true;
-  state.roundIndex = (state.roundIndex + 1) % ROUNDS.length;
-  toggleTimer(false);
-  state.seconds = CONFIG.defaultSeconds;
-  pushRemoteState({
-    started: true,
-    roundIndex: state.roundIndex,
-    seconds: state.seconds,
-    running: false
-  });
-  renderAll();
-}
-
-function setTimerSeconds(sec) {
-  toggleTimer(false);
-  state.seconds = sec;
-  pushRemoteState({ seconds: sec, running: false });
-  renderAll();
-}
-
-function toggleTimer(run) {
-  state.running = run;
-  if (timerHandle) clearInterval(timerHandle);
-  pushRemoteState({ running: run, seconds: state.seconds });
-
-  if (run) {
-    timerHandle = setInterval(() => {
-      if (state.seconds > 0) {
-        state.seconds--;
-        pushRemoteState({ seconds: state.seconds, running: true });
-        renderTimers();
-      } else {
-        toggleTimer(false);
-      }
-    }, 1000);
-  }
-  renderTimers();
-}
-
-function saveExpectedList() {
-  const raw = document.getElementById("expectedNamesInput").value;
-  const list = raw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
-  state.expectedNames = list;
-  pushRemoteState({ expectedNames: list });
+function addPlayer() {
+  const inp = document.getElementById("newName");
+  const name = inp.value.trim();
+  if (!name) return;
+  players.push({ name, pts: 0 });
+  inp.value = "";
   renderPlayers();
 }
 
-function updateScore(id, delta) {
-  if (!state.players[id]) return;
-  const next = Math.max(0, (state.players[id].score || 0) + delta);
-  state.players[id].score = next;
+function changePts(idx, delta) {
+  players[idx].pts = Math.max(0, players[idx].pts + delta);
   renderPlayers();
-  if (dbUrl) {
-    fetch(`${dbUrl}/room/players/${id}/score.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(next)
-    }).catch(() => {});
-  }
 }
 
-function resetAll() {
-  if (!confirm("تصفير الجولة والوقت واللاعبين؟")) return;
-  toggleTimer(false);
-  state = {
-    started: false,
-    roundIndex: 0,
-    seconds: CONFIG.defaultSeconds,
-    running: false,
-    players: {},
-    expectedNames: state.expectedNames || []
-  };
-  if (dbUrl) {
-    fetch(`${dbUrl}/room.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(state)
-    }).catch(() => {});
-  }
-  renderAll();
-}
-
-async function enterGameAsPlayer() {
-  const name = document.getElementById("playerNameInput").value.trim();
-  if (!name) {
-    alert("اكتب اسمك أول.");
-    return;
-  }
-  localStorage.setItem("lw_pname", name);
-  const playerObj = {
-    name,
-    avatarEmoji: selectedAvatar.emoji,
-    avatarLabel: selectedAvatar.label,
-    score: state.players[playerId]?.score || 0
-  };
-  state.players[playerId] = playerObj;
-
-  if (dbUrl) {
-    await fetch(`${dbUrl}/room/players/${playerId}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(playerObj)
-    }).catch(() => {});
-  }
-
-  hideScreens();
-  document.getElementById("playerGameView").classList.remove("hidden");
-  document.getElementById("pNameDisplay").innerText = name;
-  document.getElementById("pAvatarDisplay").innerText = selectedAvatar.emoji;
-  startSyncLoop(false);
-  renderAll();
-}
-
-function renderTimers() {
-  const label = state.running ? "⏳ التايمر شغال" : "⏸️ متوقف";
-  document.getElementById("hostTimer").innerText = state.seconds;
-  document.getElementById("hostTimerLabel").innerText = label;
-  document.getElementById("pTimer").innerText = state.seconds;
-  document.getElementById("pTimerLabel").innerText = label;
+function nextTurn() {
+  if (!players.length) return;
+  turnIdx = (turnIdx + 1) % players.length;
+  renderPlayers();
 }
 
 function renderPlayers() {
-  const entries = Object.entries(state.players || {});
-  document.getElementById("hostPlayersCount").innerText = entries.length;
-
-  const hostList = document.getElementById("hostPlayersList");
-  if (!entries.length) {
-    hostList.innerHTML = `<p class="small-note">ما دخل أحد للحين.. أول ما يكتب اسمه ويختار شخصيته يطلع هنا.</p>`;
-  } else {
-    hostList.innerHTML = entries.map(([id, p]) => `
-      <div class="player-item">
-        <div>
-          <strong>${p.avatarEmoji || "❄️"} ${p.name}</strong>
-          <div class="small-note" style="margin:0;">${p.avatarLabel || "مشارك"} • النقاط: ${p.score || 0}</div>
-        </div>
-        <div class="score-controls">
-          <button class="mini-btn" onclick="updateScore('${id}', -1)">-</button>
-          <button class="mini-btn" onclick="updateScore('${id}', 1)">+</button>
-        </div>
+  const bar = document.getElementById("playersBar");
+  bar.innerHTML = players.map((p, i) => `
+    <div class="p-card ${i === turnIdx ? "turn" : ""}">
+      <div class="p-name">${p.name}</div>
+      <div class="p-pts">${p.pts}</div>
+      <div class="p-btns">
+        <button onclick="changePts(${i}, -1)">-</button>
+        <button onclick="changePts(${i}, 1)">+</button>
       </div>
-    `).join("");
-  }
-
-  const joinedNames = entries.map(([, p]) => (p.name || "").trim().toLowerCase());
-  const missing = (state.expectedNames || []).filter(n => !joinedNames.includes(n.toLowerCase()));
-  const missingBox = document.getElementById("missingNamesBox");
-  if ((state.expectedNames || []).length > 0) {
-    missingBox.innerText = missing.length > 0
-      ? `⏳ لسه ما دخلوا: ${missing.join("، ")}`
-      : "✅ الكل من القائمة المتوقعة دخل!";
-  } else {
-    missingBox.innerText = "";
-  }
-
-  const sorted = Object.values(state.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
-  document.getElementById("pLeaderboard").innerHTML = sorted.map((p, idx) => `
-    <div class="player-item">
-      <span>${idx === 0 ? "👑" : (p.avatarEmoji || "❄️")} ${p.name}</span>
-      <strong style="color:var(--gold)">${p.score || 0}</strong>
     </div>
   `).join("");
-
-  if (state.players[playerId]) {
-    document.getElementById("pScoreDisplay").innerText = state.players[playerId].score || 0;
-  }
 }
 
-function renderAll() {
-  const r = ROUNDS[state.roundIndex] || ROUNDS[0];
-  document.getElementById("hostStatusBadge").innerText = state.started ? "🟢 اللعبة بدأت" : "🟡 بانتظار البدء";
-  document.getElementById("hostRoundTitle").innerText = r.title;
-  document.getElementById("hostRoundDesc").innerText = r.desc;
-
-  if (state.started) {
-    document.getElementById("pRoundTitle").innerText = r.title;
-    document.getElementById("pRoundDesc").innerText = r.desc;
-  } else {
-    document.getElementById("pRoundTitle").innerText = "في انتظار بدء المقدّمة...";
-    document.getElementById("pRoundDesc").innerText = "خلك جاهز! أول ما تبدأ المقدّمة بتطلع الجولة هنا.";
-  }
-
-  renderTimers();
-  renderPlayers();
-}
+init();
 </script>
 </body>
-  </html>
+</html>
+
+
   
 
