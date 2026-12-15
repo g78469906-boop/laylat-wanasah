@@ -62,7 +62,29 @@ body{
 .btn-red{background:var(--red);color:#fff;}
 .btn-dark{background:var(--panel2);color:var(--cream);border:1px solid rgba(232,189,120,.3);}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-input, select{
+.avatar-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-top:10px;
+}
+.avatar-btn{
+  background:var(--panel2);
+  border:2px solid rgba(232,189,120,.2);
+  border-radius:12px;
+  padding:10px 6px;
+  color:var(--cream);
+  font-family:inherit;
+  cursor:pointer;
+  text-align:center;
+}
+.avatar-btn.active{
+  border-color:var(--gold);
+  background:rgba(232,189,120,.16);
+}
+.avatar-emoji{font-size:28px;display:block;margin-bottom:4px;}
+.avatar-name{font-size:12px;color:var(--muted);}
+input{
   width:100%;
   padding:12px;
   border-radius:12px;
@@ -153,10 +175,10 @@ input, select{
         </div>
       </div>
 
-      <input type="text" id="hostDbInput" placeholder="اختياري: رابط Firebase للمزامنة بين الأجهزة (https://...)">
+      <input type="text" id="hostDbInput" placeholder="رابط Firebase للمزامنة (https://...)">
       <div class="grid-2">
         <button class="btn btn-green" onclick="copyPlayerLink()">🔗 نسخ رابط اللاعبين</button>
-        <button class="btn btn-dark" onclick="saveHostDb()">💾 حفظ رابط المزامنة</button>
+        <button class="btn btn-dark" onclick="saveHostDb()">💾 حفظ الرابط</button>
       </div>
       <p id="hostMsg" class="small-note" style="color:var(--green);"></p>
     </div>
@@ -188,22 +210,31 @@ input, select{
       </div>
     </div>
 
+    <!-- متابعة من دخل ومن لم يدخل -->
     <div class="card">
-      <h4 style="margin:0;color:var(--gold)">👥 المشاركون (<span id="hostPlayersCount">0</span>)</h4>
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <input type="text" id="manualPlayerName" placeholder="إضافة اسم مشارك يدويًا..." style="margin-top:0;">
-        <button class="mini-btn" style="height:44px;padding:0 14px;" onclick="addManualPlayer()">إضافة</button>
-      </div>
+      <h4 style="margin:0;color:var(--gold)">👀 متابعة الحضور والأسماء (<span id="hostPlayersCount">0</span> دخلوا)</h4>
       <div id="hostPlayersList"></div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(232,189,120,.15);">
+        <div class="small-note" style="margin-top:0;">قائمة أسماء متوقعة (اختياري): اكتبي اسم مفصول بفاصلة مثل: سارة، نورة، امتنان</div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <input type="text" id="expectedNamesInput" placeholder="مثال: سارة، نورة، امتنان" style="margin-top:0;">
+          <button class="mini-btn" style="height:44px;padding:0 12px;" onclick="saveExpectedList()">حفظ</button>
+        </div>
+        <div id="missingNamesBox" class="small-note"></div>
+      </div>
     </div>
   </div>
 
-  <!-- دخول اللاعب -->
+  <!-- شاشة دخول اللاعب -->
   <div id="playerJoinView" class="card hidden">
     <h3 style="margin-top:0;color:var(--gold)">❄️ أهلاً بك في ليلة وناسة</h3>
-    <p class="small-note">اكتب اسمك عشان تدخل للجلسة:</p>
+    <p class="small-note">اكتب اسمك واختر شخصيتك الكرتونية عشان تبدأ:</p>
     <input type="text" id="playerNameInput" placeholder="اكتب اسمك هنا...">
-    <button class="btn btn-gold" onclick="enterGameAsPlayer()">دخول 🚀</button>
+
+    <div class="avatar-grid" id="avatarGrid"></div>
+
+    <button class="btn btn-gold" onclick="enterGameAsPlayer()">دخول الجلسة 🚀</button>
     <button class="btn btn-dark" onclick="showRoleView()">رجوع</button>
   </div>
 
@@ -211,7 +242,7 @@ input, select{
   <div id="playerGameView" class="hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="badge">اللاعب: <span id="pNameDisplay"></span></span>
+        <span class="badge"><span id="pAvatarDisplay">🦊</span> <span id="pNameDisplay"></span></span>
         <span class="badge">نقاطك: <span id="pScoreDisplay">0</span></span>
       </div>
       <div class="round-box">
@@ -225,18 +256,27 @@ input, select{
     </div>
 
     <div class="card">
-      <h4 style="margin:0;color:var(--gold)">🏆 ترتيب المشاركين</h4>
+      <h4 style="margin:0;color:var(--gold)">👥 اللاعبون في الجلسة</h4>
       <div id="pLeaderboard"></div>
     </div>
   </div>
 </div>
 
 <script>
-// ===== عدّلي الجولات والوقت من هنا بسهولة =====
+// ===== إعدادات سهلة التعديل =====
 const CONFIG = {
   defaultSeconds: 60,
-  defaultDbUrl: "" // تقدرين تحطين رابط Firebase هنا مرة وحدة بين علامتي التنصيص
+  defaultDbUrl: ""
 };
+
+const AVATARS = [
+  { id: "fox", emoji: "🦊", label: "ثعلب شتوي" },
+  { id: "penguin", emoji: "🐧", label: "بطريق" },
+  { id: "bear", emoji: "🐻‍❄️", label: "دب قطبي" },
+  { id: "owl", emoji: "🦉", label: "بومة" },
+  { id: "bunny", emoji: "🐰", label: "أرنب" },
+  { id: "deer", emoji: "🦌", label: "غزال" }
+];
 
 const ROUNDS = [
   { title: "الجولة 1: تحدي الحروف 🔤", desc: "أسرع إجابة تبدأ بحرف (م) في فئة تحددها المقدّمة!" },
@@ -245,9 +285,10 @@ const ROUNDS = [
   { title: "الجولة 4: أسئلة سريعة ⚡", desc: "سؤال سريع من المقدّمة، واللي يجاوب أول ياخذ النقطة." },
   { title: "الجولة 5: الجولة الختامية 👑", desc: "جولة الحسم! نقاط مضاعفة للي يفوز." }
 ];
-// ===============================================
+// ================================
 
 let dbUrl = CONFIG.defaultDbUrl;
+let selectedAvatar = AVATARS[0];
 let playerId = localStorage.getItem("lw_pid") || ("u_" + Math.random().toString(36).slice(2, 8));
 localStorage.setItem("lw_pid", playerId);
 
@@ -256,13 +297,15 @@ let state = {
   roundIndex: 0,
   seconds: CONFIG.defaultSeconds,
   running: false,
-  players: {}
+  players: {},
+  expectedNames: []
 };
 
 let timerHandle = null;
 let syncHandle = null;
 
 window.onload = function() {
+  buildAvatarPicker();
   const params = new URLSearchParams(window.location.search);
   const urlDb = params.get("db");
   const savedDb = localStorage.getItem("lw_db");
@@ -274,6 +317,24 @@ window.onload = function() {
   }
   renderAll();
 };
+
+function buildAvatarPicker() {
+  const grid = document.getElementById("avatarGrid");
+  grid.innerHTML = AVATARS.map((av, idx) => `
+    <button type="button" class="avatar-btn ${idx === 0 ? "active" : ""}" id="av_${av.id}" onclick="chooseAvatar('${av.id}')">
+      <span class="avatar-emoji">${av.emoji}</span>
+      <span class="avatar-name">${av.label}</span>
+    </button>
+  `).join("");
+}
+
+function chooseAvatar(id) {
+  const found = AVATARS.find(a => a.id === id);
+  if (!found) return;
+  selectedAvatar = found;
+  document.querySelectorAll(".avatar-btn").forEach(btn => btn.classList.remove("active"));
+  document.getElementById("av_" + id).classList.add("active");
+}
 
 function hideScreens() {
   ["roleView", "hostView", "playerJoinView", "playerGameView"].forEach(id => {
@@ -336,6 +397,7 @@ async function pullRemoteState() {
       }
       state.running = !!data.running;
       state.players = data.players || {};
+      state.expectedNames = data.expectedNames || [];
       renderAll();
     }
   } catch (e) {}
@@ -415,21 +477,12 @@ function toggleTimer(run) {
   renderTimers();
 }
 
-function addManualPlayer() {
-  const input = document.getElementById("manualPlayerName");
-  const name = input.value.trim();
-  if (!name) return;
-  const id = "m_" + Date.now().toString(36);
-  state.players[id] = { name, score: 0 };
-  input.value = "";
+function saveExpectedList() {
+  const raw = document.getElementById("expectedNamesInput").value;
+  const list = raw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
+  state.expectedNames = list;
+  pushRemoteState({ expectedNames: list });
   renderPlayers();
-  if (dbUrl) {
-    fetch(`${dbUrl}/room/players/${id}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, score: 0 })
-    }).catch(() => {});
-  }
 }
 
 function updateScore(id, delta) {
@@ -454,7 +507,8 @@ function resetAll() {
     roundIndex: 0,
     seconds: CONFIG.defaultSeconds,
     running: false,
-    players: {}
+    players: {},
+    expectedNames: state.expectedNames || []
   };
   if (dbUrl) {
     fetch(`${dbUrl}/room.json`, {
@@ -473,19 +527,26 @@ async function enterGameAsPlayer() {
     return;
   }
   localStorage.setItem("lw_pname", name);
-  state.players[playerId] = { name, score: state.players[playerId]?.score || 0 };
+  const playerObj = {
+    name,
+    avatarEmoji: selectedAvatar.emoji,
+    avatarLabel: selectedAvatar.label,
+    score: state.players[playerId]?.score || 0
+  };
+  state.players[playerId] = playerObj;
 
   if (dbUrl) {
     await fetch(`${dbUrl}/room/players/${playerId}.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(state.players[playerId])
+      body: JSON.stringify(playerObj)
     }).catch(() => {});
   }
 
   hideScreens();
   document.getElementById("playerGameView").classList.remove("hidden");
   document.getElementById("pNameDisplay").innerText = name;
+  document.getElementById("pAvatarDisplay").innerText = selectedAvatar.emoji;
   startSyncLoop(false);
   renderAll();
 }
@@ -504,13 +565,13 @@ function renderPlayers() {
 
   const hostList = document.getElementById("hostPlayersList");
   if (!entries.length) {
-    hostList.innerHTML = `<p class="small-note">لا يوجد مشاركون بعد.</p>`;
+    hostList.innerHTML = `<p class="small-note">ما دخل أحد للحين.. أول ما يكتب اسمه ويختار شخصيته يطلع هنا.</p>`;
   } else {
     hostList.innerHTML = entries.map(([id, p]) => `
       <div class="player-item">
         <div>
-          <strong>${p.name}</strong>
-          <div class="small-note" style="margin:0;">النقاط: ${p.score || 0}</div>
+          <strong>${p.avatarEmoji || "❄️"} ${p.name}</strong>
+          <div class="small-note" style="margin:0;">${p.avatarLabel || "مشارك"} • النقاط: ${p.score || 0}</div>
         </div>
         <div class="score-controls">
           <button class="mini-btn" onclick="updateScore('${id}', -1)">-</button>
@@ -520,10 +581,21 @@ function renderPlayers() {
     `).join("");
   }
 
+  const joinedNames = entries.map(([, p]) => (p.name || "").trim().toLowerCase());
+  const missing = (state.expectedNames || []).filter(n => !joinedNames.includes(n.toLowerCase()));
+  const missingBox = document.getElementById("missingNamesBox");
+  if ((state.expectedNames || []).length > 0) {
+    missingBox.innerText = missing.length > 0
+      ? `⏳ لسه ما دخلوا: ${missing.join("، ")}`
+      : "✅ الكل من القائمة المتوقعة دخل!";
+  } else {
+    missingBox.innerText = "";
+  }
+
   const sorted = Object.values(state.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
   document.getElementById("pLeaderboard").innerHTML = sorted.map((p, idx) => `
     <div class="player-item">
-      <span>${idx === 0 ? "👑" : "❄️"} ${p.name}</span>
+      <span>${idx === 0 ? "👑" : (p.avatarEmoji || "❄️")} ${p.name}</span>
       <strong style="color:var(--gold)">${p.score || 0}</strong>
     </div>
   `).join("");
@@ -552,5 +624,6 @@ function renderAll() {
 }
 </script>
 </body>
-          </html>
+  </html>
+  
 
